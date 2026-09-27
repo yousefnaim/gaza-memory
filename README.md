@@ -1,20 +1,23 @@
 # ذاكرة غزة · Gaza Memory
 
 A platform to document testimonies and stories and keep them safe.
-Arabic-first (RTL) with English, built on Next.js 16, PostgreSQL + Prisma, and a
+Arabic-first (RTL) with English, built on Next.js 16, Neon Postgres + Prisma, and a
 design system taken from the project's Figma file.
 
 ## Getting started
 
-Requirements: Node 22+, Docker (for the local database).
+Requirements: Node 22+ and the [Neon CLI](https://www.npmjs.com/package/neon) (`npm i -g neon`).
 
 ```bash
-npm install            # also generates the Prisma client
-cp .env.example .env   # adjust if needed
-npm run db:up          # Postgres on localhost:5433
-npm run db:migrate     # apply migrations
+npm install          # also generates the Prisma client
+neon login
+neon link --project-id round-wildflower-28857625 --branch production -y   # writes .env
+npm run db:migrate   # apply migrations (uses DATABASE_URL_UNPOOLED)
 npm run dev
 ```
+
+For feature work, use your own Neon branch instead of `production`:
+`neon checkout <name>` (see `neon.ts` for branch policy).
 
 - App: http://localhost:3000 (redirects to `/ar`)
 - Design system: http://localhost:3000/ar/design-system (development only)
@@ -27,7 +30,6 @@ npm run dev
 | `dev` / `build` / `start`     | Next.js                                    |
 | `lint` / `typecheck` / `test` | ESLint, TypeScript, Vitest                 |
 | `format` / `format:check`     | Prettier (+ Tailwind class sorting)        |
-| `db:up` / `db:down`           | Start / stop the local Postgres container  |
 | `db:migrate` / `db:deploy`    | Create + apply migrations / apply in prod  |
 | `db:generate` / `db:studio`   | Regenerate the client / open Prisma Studio |
 

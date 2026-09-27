@@ -61,7 +61,7 @@ prisma/schema.prisma     # data model — the source of truth for the database
   Emails, numbers and IDs render with `dir="ltr"` and the `tabular` utility.
 - **Mutations**: Zod-parse → authorize → mutate → `revalidatePath` → return
   `ActionResult` (`lib/action-result.ts`). Forms use `useFormAction`.
-- **Database**: import `db` from `@/lib/db` (server only). Schema changes go in
+- **Database**: Neon Postgres (project linked via `.neon`, config in `neon.ts`). Import `db` from `@/lib/db` (server only) — it uses the pooled `DATABASE_URL`; migrations use `DATABASE_URL_UNPOOLED`. Schema changes go in
   `prisma/schema.prisma`, then `npm run db:migrate`. The client is generated
   into `src/generated/prisma` (gitignored).
 - `/[locale]/design-system` is the living style guide (dev only) — add new
