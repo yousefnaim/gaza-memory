@@ -8,10 +8,6 @@
     "ar": "العربية",
     "en": "English"
   },
-  "home": {
-    "comingSoon": "We're building the platform — launching soon.",
-    "designSystem": "Design system"
-  },
   "notFound": {
     "title": "Page not found",
     "description": "The page may have moved, or the link is wrong.",
