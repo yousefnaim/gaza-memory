@@ -1,0 +1,123 @@
+/*
+ * Primitive design tokens — copied 1:1 from the Figma "Design system" page
+ * (file 70S04uzUPTcjaZzn1soID5). Components must NOT use these directly;
+ * they consume the semantic layer in theme.css (bg-primary, text-muted-foreground…).
+ *
+ * `static` emits every variable even when no utility uses it, so theme.css can
+ * reference them with var().
+ */
+@theme static {
+  /* Reset Tailwind's default palette: only design-system colors exist. */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Brand green — Figma "primary" swatches. */
+  --color-primary-50: #e8efeb;
+  --color-primary-100: #b8cdc0;
+  --color-primary-200: #96b5a2;
+  --color-primary-300: #669378;
+  --color-primary-400: #497e5d;
+  --color-primary-500: #1b5e35;
+  --color-primary-600: #195630;
+  --color-primary-700: #134326;
+  --color-primary-800: #0f341d;
+  --color-primary-900: #0b2716;
+
+  /* Figma "gray font" — text colors. */
+  --color-gray-50: #e9e8e8;
+  --color-gray-100: #b9b9b9;
+  --color-gray-200: #989797;
+  --color-gray-300: #686868;
+  --color-gray-400: #4b4a4a;
+  --color-gray-500: #1e1d1d;
+  --color-gray-600: #1b1a1a;
+  --color-gray-700: #151515;
+  --color-gray-800: #111010;
+  --color-gray-900: #0d0c0c;
+
+  /* Figma "gradescale" — form surfaces, borders and placeholders. */
+  --color-neutral-100: #e1e1e1;
+  --color-neutral-200: #d2d2d2;
+  --color-neutral-500: #9e9e9e;
+  --color-neutral-600: #909090;
+  --color-neutral-900: #424242;
+
+  --color-success-50: #edf7ee;
+  --color-success-100: #c8e6c9;
+  --color-success-200: #addaaf;
+  --color-success-300: #87c98a;
+  --color-success-400: #70bf73;
+  --color-success-500: #4caf50;
+  --color-success-600: #459f49;
+  --color-success-700: #367c39;
+  --color-success-800: #2a602c;
+  --color-success-900: #204a22;
+
+  /* Figma calls this scale "warring". */
+  --color-warning-50: #fffdeb;
+  --color-warning-100: #fff9c2;
+  --color-warning-200: #fff6a5;
+  --color-warning-300: #fff27c;
+  --color-warning-400: #ffef62;
+  --color-warning-500: #ffeb3b;
+  --color-warning-600: #e8d636;
+  --color-warning-700: #b5a72a;
+  --color-warning-800: #8c8120;
+  --color-warning-900: #6b6319;
+
+  --color-error-50: #feeceb;
+  --color-error-100: #fcc5c1;
+  --color-error-200: #faa9a3;
+  --color-error-300: #f88178;
+  --color-error-400: #f6695e;
+  --color-error-500: #f44336;
+  --color-error-600: #de3d31;
+  --color-error-700: #ad3026;
+  --color-error-800: #86251e;
+  --color-error-900: #661c17;
+
+  --color-info-50: #e6f6fe;
+  --color-info-100: #b1e4fc;
+  --color-info-200: #8bd7fa;
+  --color-info-300: #56c5f8;
+  --color-info-400: #35baf6;
+  --color-info-500: #03a9f4;
+  --color-info-600: #039ade;
+  --color-info-700: #0278ad;
+  --color-info-800: #025d86;
+  --color-info-900: #014766;
+
+  /*
+   * Type scale — Figma "Desktop Typography" (ratio 1.25, line-height 1.5).
+   * Tailwind's own sizes (text-sm, text-xs…) stay available for shadcn internals.
+   */
+  --text-display-5xl: 3.815rem; /* 61px */
+  --text-display-5xl--line-height: 5.75rem; /* 92px */
+  --text-display-4xl: 3.052rem; /* 49px */
+  --text-display-4xl--line-height: 4.625rem; /* 74px */
+  --text-display-3xl: 2.441rem; /* 39px */
+  --text-display-3xl--line-height: 3.6875rem; /* 59px */
+  --text-display-2xl: 1.953rem; /* 31px */
+  --text-display-2xl--line-height: 2.9375rem; /* 47px */
+  --text-display-xl: 1.563rem; /* 25px */
+  --text-display-xl--line-height: 2.375rem; /* 38px */
+  --text-display-lg: 1.25rem; /* 20px */
+  --text-display-lg--line-height: 1.875rem; /* 30px */
+  --text-base: 1rem; /* 16px */
+  --text-base--line-height: 1.5rem; /* 24px */
+  --text-xs-1: 0.8125rem; /* 13px */
+  --text-xs-1--line-height: 1.25rem; /* 20px */
+  --text-xs-2: 0.625rem; /* 10px */
+  --text-xs-2--line-height: 0.9375rem; /* 15px */
+
+  /*
+   * Spacing: Figma uses an 8px grid (8 → 112). Tailwind's default 4px step
+   * already covers it (p-2 = 8px … p-28 = 112px), so --spacing is untouched.
+   */
+
+  --shadow-input: 0 4px 6px rgb(0 0 0 / 0.04);
+  --shadow-focus: 0 4px 12px rgb(27 94 53 / 0.3);
+  --shadow-dropdown: 0 4px 6px rgb(0 0 0 / 0.1);
+}

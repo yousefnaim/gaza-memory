@@ -1,0 +1,77 @@
+{
+  "app": {
+    "name": "ذاكرة غزة",
+    "tagline": "منصة لتوثيق الشهادات والقصص وحفظها بأمان"
+  },
+  "localeSwitcher": {
+    "label": "تغيير اللغة",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "home": {
+    "comingSoon": "نعمل على بناء المنصة — ترقبوا الإطلاق قريباً.",
+    "designSystem": "نظام التصميم"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "ربما نُقلت الصفحة أو أن الرابط غير صحيح.",
+    "back": "العودة للرئيسية"
+  },
+  "error": {
+    "title": "حدث خطأ غير متوقع",
+    "description": "حاول مرة أخرى، وإذا تكررت المشكلة تواصل معنا.",
+    "retry": "إعادة المحاولة"
+  },
+  "designSystem": {
+    "title": "نظام التصميم",
+    "subtitle": "المتغيرات والمكوّنات المأخوذة من ملف فيغما «ذاكرة غزة».",
+    "colors": "الألوان",
+    "semantic": "الأدوار الدلالية",
+    "typography": "الخطوط",
+    "typeSample": "ذاكرة غزة",
+    "radius": "الزوايا والظلال",
+    "spacing": "المسافات",
+    "buttons": "الأزرار",
+    "primary": "أساسي",
+    "secondary": "ثانوي",
+    "states": "الحالات",
+    "default": "افتراضي",
+    "hover": "تمرير",
+    "pressed": "ضغط",
+    "disabled": "معطّل",
+    "loading": "جارٍ التحميل",
+    "iconStart": "أيقونة في البداية",
+    "iconEnd": "أيقونة في النهاية",
+    "iconOnly": "أيقونة فقط",
+    "sizes": "الأحجام",
+    "small": "صغير",
+    "medium": "متوسط",
+    "large": "كبير",
+    "send": "إرسال",
+    "inputs": "حقول الإدخال",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "example123@gmail.com",
+    "active": "نشط",
+    "success": "صحيح",
+    "error": "خطأ",
+    "errorMessage": "رسالة الخطأ تظهر هنا",
+    "message": "الرسالة",
+    "messagePlaceholder": "اكتب قصتك هنا…",
+    "dropdown": "القائمة المنسدلة",
+    "choose": "اختر",
+    "option": "خيار {n}",
+    "checkbox": "مربع الاختيار",
+    "agree": "أوافق على الشروط",
+    "cards": "بطاقات الاختيار",
+    "accountType": "اختر نوع الحساب",
+    "witness": "شاهد",
+    "witnessDescription": "لدي شهادة أو قصة أريد توثيقها ومشاركتها بأمان",
+    "journalist": "صحفي / موثّق",
+    "journalistDescription": "أوثّق الأحداث وأنشر الشهادات والمعلومات من مصادر موثوقة.",
+    "icons": "الأيقونات",
+    "iconsCount": "{count} أيقونة من مجموعة Iconly",
+    "logo": "الشعار",
+    "toast": "إشعار",
+    "toastMessage": "تم الحفظ بنجاح"
+  }
+}

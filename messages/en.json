@@ -1,0 +1,77 @@
+{
+  "app": {
+    "name": "Gaza Memory",
+    "tagline": "A platform to document testimonies and stories and keep them safe"
+  },
+  "localeSwitcher": {
+    "label": "Change language",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "home": {
+    "comingSoon": "We're building the platform — launching soon.",
+    "designSystem": "Design system"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page may have moved, or the link is wrong.",
+    "back": "Back to home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "Please try again. If it keeps happening, contact us.",
+    "retry": "Try again"
+  },
+  "designSystem": {
+    "title": "Design system",
+    "subtitle": "Tokens and components from the “Gaza Memory” Figma file.",
+    "colors": "Colors",
+    "semantic": "Semantic roles",
+    "typography": "Typography",
+    "typeSample": "Gaza Memory",
+    "radius": "Radius & shadows",
+    "spacing": "Spacing",
+    "buttons": "Buttons",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "states": "States",
+    "default": "Default",
+    "hover": "Hover",
+    "pressed": "Pressed",
+    "disabled": "Disabled",
+    "loading": "Loading",
+    "iconStart": "Icon start",
+    "iconEnd": "Icon end",
+    "iconOnly": "Icon only",
+    "sizes": "Sizes",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "send": "Send",
+    "inputs": "Inputs",
+    "email": "Email",
+    "emailPlaceholder": "example123@gmail.com",
+    "active": "Active",
+    "success": "Success",
+    "error": "Error",
+    "errorMessage": "Error message goes here",
+    "message": "Message",
+    "messagePlaceholder": "Write your story here…",
+    "dropdown": "Dropdown",
+    "choose": "Choose",
+    "option": "Option {n}",
+    "checkbox": "Checkbox",
+    "agree": "I agree to the terms",
+    "cards": "Choice cards",
+    "accountType": "Choose an account type",
+    "witness": "Witness",
+    "witnessDescription": "I have a testimony or story I want to document and share safely",
+    "journalist": "Journalist / Documenter",
+    "journalistDescription": "I document events and publish testimonies and information from trusted sources.",
+    "icons": "Icons",
+    "iconsCount": "{count} icons from the Iconly set",
+    "logo": "Logo",
+    "toast": "Toast",
+    "toastMessage": "Saved successfully"
+  }
+}

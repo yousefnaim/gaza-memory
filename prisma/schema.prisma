@@ -1,0 +1,12 @@
+// Prisma schema — the source of truth for the database.
+// Change it, then run `npm run db:migrate` (creates a migration + regenerates the client).
+// Models arrive with the first features.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

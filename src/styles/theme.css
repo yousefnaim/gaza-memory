@@ -1,0 +1,71 @@
+/*
+ * Semantic tokens — the only colors components use. Names follow shadcn/ui so
+ * generated components pick them up; the extra roles (success, warning, info,
+ * placeholder, disabled…) come from the Figma component states.
+ *
+ * The design is light-only for now; a dark theme is a `.dark { … }` block that
+ * re-points these same variables.
+ */
+:root {
+  --background: var(--color-white);
+  --foreground: var(--color-black);
+
+  --card: var(--color-white);
+  --card-foreground: var(--color-black);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-black);
+
+  --primary: var(--color-primary-500);
+  --primary-foreground: var(--color-white);
+  --primary-hover: var(--color-primary-400);
+  --primary-active: var(--color-primary-600);
+  --primary-disabled: var(--color-primary-200);
+
+  /* Subtle brand surface (badges, selected rows) — not the outlined "secondary" button. */
+  --secondary: var(--color-primary-50);
+  --secondary-foreground: var(--color-primary-700);
+
+  --muted: var(--color-gray-50);
+  --muted-foreground: var(--color-gray-400);
+
+  --accent: var(--color-primary-50);
+  --accent-foreground: var(--color-primary-700);
+
+  --destructive: var(--color-error-500);
+  --destructive-foreground: var(--color-white);
+  --destructive-hover: var(--color-error-400);
+  --destructive-active: var(--color-error-600);
+  --destructive-disabled: var(--color-error-200);
+  --success: var(--color-success-500);
+  --success-foreground: var(--color-white);
+  --warning: var(--color-warning-500);
+  --warning-foreground: var(--color-gray-900);
+  --info: var(--color-info-500);
+  --info-foreground: var(--color-white);
+
+  --border: var(--color-neutral-100);
+  --input: var(--color-neutral-100);
+  --ring: var(--color-primary-300);
+  --placeholder: var(--color-neutral-600);
+  --disabled: var(--color-neutral-200);
+  --disabled-foreground: var(--color-neutral-900);
+  /* Dropdown triggers and options (Figma droplist text). */
+  --control-foreground: var(--color-neutral-900);
+  /* Unchecked checkbox / radio outline. */
+  --control-border: var(--color-gray-200);
+
+  --chart-1: var(--color-primary-500);
+  --chart-2: var(--color-info-500);
+  --chart-3: var(--color-success-400);
+  --chart-4: var(--color-warning-600);
+  --chart-5: var(--color-error-400);
+
+  --sidebar: var(--color-white);
+  --sidebar-foreground: var(--color-black);
+  --sidebar-primary: var(--color-primary-500);
+  --sidebar-primary-foreground: var(--color-white);
+  --sidebar-accent: var(--color-primary-50);
+  --sidebar-accent-foreground: var(--color-primary-700);
+  --sidebar-border: var(--color-neutral-100);
+  --sidebar-ring: var(--color-primary-300);
+}
