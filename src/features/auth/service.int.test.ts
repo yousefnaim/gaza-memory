@@ -103,7 +103,7 @@ describe("registration", () => {
     expect(otp!.value).not.toMatch(/^\d{6}:/); // stored hashed, never the raw code
   });
 
-  it("answers an existing email exactly like a new one, without creating anything", async () => {
+  it("reports an existing email as `exists` without creating anything", async () => {
     const before = await db.user.count();
     const result = await registerWithPassword({
       name: "Someone else",

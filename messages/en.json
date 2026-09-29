@@ -221,6 +221,7 @@
       "invalidCredentials": "Incorrect email or password.",
       "emailRequired": "Enter your email.",
       "emailInvalid": "Enter a valid email address.",
+      "emailExists": "An account with this email already exists (maybe you signed up with Google). Please sign in instead.",
       "passwordRequired": "Enter your password.",
       "passwordShort": "Password must be at least 8 characters.",
       "passwordLong": "Password is too long.",
@@ -260,12 +261,6 @@
       "intro": "Use this code to reset your password:"
     },
     "otpExpires": "The code expires in {minutes} minutes.",
-    "ignore": "If you didn't request this, you can ignore this email.",
-    "exists": {
-      "subject": "You already have an account — Gaza Memory",
-      "intro": "Someone asked to create a new account with this email, but you already have one. If it was you, sign in or reset your password.",
-      "login": "Sign in",
-      "reset": "Reset password"
-    }
+    "ignore": "If you didn't request this, you can ignore this email."
   }
 }

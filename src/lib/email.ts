@@ -5,7 +5,6 @@ import path from "node:path";
 import { getTranslations } from "next-intl/server";
 import { Resend } from "resend";
 
-import { siteConfig } from "@/config/site";
 import { emailTransport, serverEnv } from "@/lib/env";
 import { hasLocale } from "next-intl";
 import { localeDirection, routing, type Locale } from "@/i18n/routing";
@@ -95,25 +94,4 @@ export async function sendOtpEmail({
   const text = `${t("brand")}\n\n${intro}\n\n${otp}\n\n${expires}\n${ignore}`;
 
   await deliver({ to, subject, html, text, meta: { purpose, otp } });
-}
-
-/**
- * Sent instead of an OTP when someone registers with an email that already has
- * an account — the sign-up screen behaves identically, so the form never
- * reveals which emails are registered.
- */
-export async function sendAccountExistsEmail({ to, locale }: { to: string; locale: Locale }) {
-  const t = await getTranslations({ locale, namespace: "email" });
-  const loginUrl = `${siteConfig.url}/${locale}/login`;
-  const resetUrl = `${siteConfig.url}/${locale}/forgot-password`;
-  const html = layout(
-    locale,
-    `<p style="margin:0 0 8px;font-size:20px;font-weight:700;color:#1b5e35">${escapeHtml(t("brand"))}</p>
-<p style="margin:0 0 16px;font-size:16px;line-height:24px">${escapeHtml(t("exists.intro"))}</p>
-<p style="margin:0 0 8px"><a href="${loginUrl}" style="color:#1b5e35;font-weight:700">${escapeHtml(t("exists.login"))}</a></p>
-<p style="margin:0 0 24px"><a href="${resetUrl}" style="color:#1b5e35;font-weight:700">${escapeHtml(t("exists.reset"))}</a></p>
-<p style="margin:0;font-size:13px;color:#686868">${escapeHtml(t("ignore"))}</p>`,
-  );
-  const text = `${t("brand")}\n\n${t("exists.intro")}\n${t("exists.login")}: ${loginUrl}\n${t("exists.reset")}: ${resetUrl}\n\n${t("ignore")}`;
-  await deliver({ to, subject: t("exists.subject"), html, text, meta: { purpose: "account-exists" } });
 }

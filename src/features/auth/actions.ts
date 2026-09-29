@@ -191,11 +191,13 @@ export async function registerWitnessAction(_prev: Result | null, formData: Form
   const limit = await rateLimit("signUp", { ip: await clientIp(), email });
   if (!limit.ok) return throttled(limit);
 
+  let result;
   try {
-    await registerWithPassword({ name, email, password, locale: await locale(), role: "WITNESS" });
+    result = await registerWithPassword({ name, email, password, locale: await locale(), role: "WITNESS" });
   } catch (error) {
     return registerError(error);
   }
+  if (result.status === "exists") return emailExists();
   return afterRegister(email, next);
 }
 
@@ -210,8 +212,9 @@ export async function registerJournalistAction(_prev: Result | null, formData: F
   const sessionHash = await uploadSessionHash();
   if (!sessionHash) return serviceErrorMessage(new ServiceError("upload-missing"));
 
+  let result;
   try {
-    await registerWithPassword({
+    result = await registerWithPassword({
       name,
       email,
       password,
@@ -222,7 +225,13 @@ export async function registerJournalistAction(_prev: Result | null, formData: F
   } catch (error) {
     return registerError(error);
   }
+  if (result.status === "exists") return emailExists();
   return afterRegister(email, next);
+}
+
+async function emailExists() {
+  const tr = await t();
+  return actionError(tr("checkFields"), { email: [tr("emailExists")] });
 }
 
 async function registerError(error: unknown) {

@@ -1,7 +1,6 @@
 import "server-only";
 
 import { headers } from "next/headers";
-import { after } from "next/server";
 
 import { TERMS_VERSION } from "@/config/legal";
 import type { Prisma } from "@/generated/prisma/client";
@@ -9,7 +8,6 @@ import type { Locale } from "@/i18n/routing";
 import { auth } from "@/lib/auth";
 import { deleteObjects, objectSize, readPrefix } from "@/lib/credential-storage";
 import { db } from "@/lib/db";
-import { sendAccountExistsEmail } from "@/lib/email";
 import { CREDENTIAL_MAX_BYTES, sniffCredentialType } from "@/lib/file-checks";
 import { randomToken, sha256 } from "@/lib/tokens";
 
@@ -158,9 +156,9 @@ export async function finalizeAccount(input: {
 export type RegisterResult = { status: "created" | "exists" };
 
 /**
- * Email + password sign-up. The response is identical whether or not the
- * email already has an account: an existing owner gets an "account exists"
- * email instead of an OTP, so the form never reveals registered emails.
+ * Email + password sign-up. Returns `exists` (creating nothing) when the email
+ * already has an account — e.g. one made with Google — so the caller can tell
+ * the user to sign in instead of sending them to an OTP that never arrives.
  */
 export async function registerWithPassword(input: {
   name: string;
@@ -174,7 +172,6 @@ export async function registerWithPassword(input: {
 
   const onExisting = async () => {
     if (input.journalist) await discardUpload(input.journalist.uploadId);
-    after(() => sendAccountExistsEmail({ to: input.email, locale: input.locale }));
     return { status: "exists" } as const;
   };
   if (existing) return onExisting();
