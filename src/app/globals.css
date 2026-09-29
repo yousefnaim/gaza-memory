@@ -44,6 +44,15 @@
   --color-disabled-foreground: var(--disabled-foreground);
   --color-control-foreground: var(--control-foreground);
   --color-control-border: var(--control-border);
+  --color-heading: var(--heading);
+  --color-description: var(--description);
+  --color-nav-foreground: var(--nav-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-hint: var(--hint);
+  --color-otp-border: var(--otp-border);
+  --color-upload-border: var(--upload-border);
+  --color-divider-subtle: var(--divider-subtle);
+  --color-scrim: var(--scrim);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -61,6 +70,8 @@
   /* Fonts come from next/font (src/lib/fonts.ts); the layout sets the active one per locale. */
   --font-sans: var(--font-active), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-active), ui-sans-serif, system-ui, sans-serif;
+  /* Brand wordmark ("ذاكرة غزة" next to the logo). */
+  --font-brand: var(--font-amiri), var(--font-active), serif;
 
   /* Figma: 12px on buttons and icon tiles, 16px on inputs and cards. */
   --radius-sm: 8px;
@@ -68,6 +79,20 @@
   --radius-lg: 16px;
   --radius-xl: 20px;
   --radius-2xl: 24px;
+
+  /* OTP fake caret. */
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
@@ -93,4 +118,28 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Auth photo (Figma "Rectangle 2"), cropped exactly like the frames:
+ * mobile 390×844 (node 20:727) and the desktop 948×1106 panel (node 99:9236).
+ * Tablets use a plain cover crop centred on the child.
+ */
+@utility auth-photo {
+  background-image: url("/auth/hero.jpg");
+  background-repeat: no-repeat;
+  background-size: 592.8% 487%;
+  background-position: 42.1% 58.9%;
+  @variant sm {
+    background-size: cover;
+    background-position: 50% 62%;
+  }
+  @variant lg {
+    background-size: 114.37% 319.77%;
+    background-position: 69.73% 65.76%;
+  }
+}
+
+@utility bg-scrim-gradient {
+  background-image: var(--scrim-gradient);
 }

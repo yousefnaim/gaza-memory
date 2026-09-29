@@ -54,6 +54,19 @@
   /* Unchecked checkbox / radio outline. */
   --control-border: var(--color-gray-200);
 
+  /* Auth screens (Figma "ui login"). */
+  --heading: var(--color-ink-900);
+  --description: var(--color-slate-500);
+  --nav-foreground: var(--color-ink-700);
+  --subtle-foreground: var(--color-gray-300);
+  --hint: var(--color-gray-200);
+  --otp-border: var(--color-mint-100);
+  --upload-border: var(--color-stone-200);
+  --divider-subtle: var(--color-neutral-50);
+  /* Photo scrims: flat on mobile (node 20:727), diagonal on desktop (node 99:9236). */
+  --scrim: rgb(0 0 0 / 0.3);
+  --scrim-gradient: linear-gradient(117.15deg, rgb(0 0 0 / 0.3) 53.873%, rgb(255 255 255 / 0.06) 75.196%);
+
   --chart-1: var(--color-primary-500);
   --chart-2: var(--color-info-500);
   --chart-3: var(--color-success-400);

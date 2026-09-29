@@ -1,4 +1,4 @@
-import { Noto_Sans, Noto_Sans_Arabic } from "next/font/google";
+import { Amiri, Noto_Sans, Noto_Sans_Arabic } from "next/font/google";
 
 /** Arabic UI font (Figma: Noto Sans Arabic). */
 export const notoSansArabic = Noto_Sans_Arabic({
@@ -14,4 +14,12 @@ export const notoSans = Noto_Sans({
   display: "swap",
 });
 
-export const fontVariables = `${notoSansArabic.variable} ${notoSans.variable}`;
+/** Brand wordmark font (Figma header: Amiri Bold). */
+export const amiri = Amiri({
+  variable: "--font-amiri",
+  subsets: ["arabic", "latin"],
+  weight: "700",
+  display: "swap",
+});
+
+export const fontVariables = `${notoSansArabic.variable} ${notoSans.variable} ${amiri.variable}`;

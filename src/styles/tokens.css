@@ -44,6 +44,17 @@
   --color-neutral-600: #909090;
   --color-neutral-900: #424242;
 
+  /*
+   * Colors used by the auth screens (Figma page "ui login") that aren't in the
+   * swatch pages: heading ink, description slate, nav text, OTP / upload borders.
+   */
+  --color-neutral-50: #f5f5f5;
+  --color-ink-700: #3d3d3d;
+  --color-ink-900: #1a1a1a;
+  --color-slate-500: #6b7280;
+  --color-mint-100: #e0eae4;
+  --color-stone-200: #dddcd9;
+
   --color-success-50: #edf7ee;
   --color-success-100: #c8e6c9;
   --color-success-200: #addaaf;
@@ -120,4 +131,5 @@
   --shadow-input: 0 4px 6px rgb(0 0 0 / 0.04);
   --shadow-focus: 0 4px 12px rgb(27 94 53 / 0.3);
   --shadow-dropdown: 0 4px 6px rgb(0 0 0 / 0.1);
+  --shadow-upload: 0 2px 8px rgb(27 94 53 / 0.06);
 }

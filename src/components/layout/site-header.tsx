@@ -1,20 +1,90 @@
 import { useTranslations } from "next-intl";
 
-import { LocaleSwitcher } from "@/components/shared/locale-switcher";
-import { Logo } from "@/components/shared/logo";
+import { AccountMenu } from "@/components/layout/account-menu";
+import { MobileNav } from "@/components/layout/mobile-nav";
+import { BrandLockup } from "@/components/shared/brand-lockup";
+import { LanguageToggle } from "@/components/shared/language-toggle";
+import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
-  const t = useTranslations("app");
+export type HeaderViewer = { name: string; isJournalist: boolean } | null;
+
+export const NAV_ITEMS = [
+  { key: "home", href: "/" },
+  { key: "about", href: "/about" },
+  { key: "testimonies", href: "/testimonies" },
+  { key: "map", href: "/map" },
+  { key: "contact", href: "/contact" },
+] as const;
+
+type SiteHeaderProps = {
+  viewer: HeaderViewer;
+  /** Server Action that signs the user out (passed in by the route). */
+  signOutAction: () => Promise<void>;
+  className?: string;
+};
+
+/**
+ * Figma "Frame 13" (node 99:9207): 80px, 50px inline padding, hairline
+ * bottom border. Start: logo lockup then nav (14px, gap 32). End: En switch,
+ * register (secondary) and sign-in (primary), both 145×36. Below 1280px the
+ * nav collapses into a menu sheet.
+ */
+export function SiteHeader({ viewer, signOutAction, className }: SiteHeaderProps) {
+  const t = useTranslations("nav");
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <Link href="/" className="flex items-center gap-3 font-bold">
-          <Logo size={40} label="" />
-          <span className="text-display-lg">{t("name")}</span>
-        </Link>
-        <LocaleSwitcher />
+    <header
+      className={cn(
+        "sticky top-0 z-40 flex h-16 w-full items-center justify-between gap-4 border-b border-muted bg-background px-4 sm:px-6 lg:h-20 xl:px-12.5",
+        className,
+      )}
+    >
+      <div className="flex min-w-0 items-center xl:w-[853px] xl:justify-between">
+        <BrandLockup />
+        <nav aria-label={t("label")} className="hidden items-center gap-8 xl:flex">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.key}
+              href={item.href}
+              className="text-sm leading-[21px] text-nav-foreground outline-none hover:text-primary focus-visible:text-primary focus-visible:underline"
+            >
+              {t(item.key)}
+            </Link>
+          ))}
+        </nav>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+        <LanguageToggle />
+        {viewer ? (
+          <AccountMenu
+            name={viewer.name}
+            isJournalist={viewer.isJournalist}
+            signOutAction={signOutAction}
+            labels={{ account: t("account"), application: t("application"), signOut: t("signOut") }}
+          />
+        ) : (
+          <div className="hidden items-center gap-4 sm:flex">
+            <Button asChild variant="secondary" className="h-9 w-[145px] px-2.5">
+              <Link href="/register">{t("register")}</Link>
+            </Button>
+            <Button asChild className="h-9 w-[145px] px-2.5">
+              <Link href="/login">{t("login")}</Link>
+            </Button>
+          </div>
+        )}
+        <MobileNav
+          signedIn={!!viewer}
+          labels={{
+            menu: t("menu"),
+            close: t("close"),
+            login: t("login"),
+            register: t("register"),
+            items: NAV_ITEMS.map((item) => ({ href: item.href, label: t(item.key) })),
+          }}
+        />
       </div>
     </header>
   );

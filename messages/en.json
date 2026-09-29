@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Gaza Memory",
-    "tagline": "A platform to document testimonies and stories and keep them safe"
+    "tagline": "A platform to document testimonies and stories and keep them safe",
+    "shortTagline": "Documenting testimonies and places"
   },
   "localeSwitcher": {
     "label": "Change language",
@@ -68,6 +69,203 @@
     "iconsCount": "{count} icons from the Iconly set",
     "logo": "Logo",
     "toast": "Toast",
-    "toastMessage": "Saved successfully"
+    "toastMessage": "Saved successfully",
+    "auth": "Sign-in & registration"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About",
+    "testimonies": "Testimonies",
+    "map": "Map",
+    "contact": "Contact us",
+    "menu": "Menu",
+    "close": "Close menu",
+    "login": "Sign in",
+    "register": "Create account",
+    "account": "My account",
+    "application": "Journalist application",
+    "signOut": "Sign out",
+    "switchLanguage": "العربية"
+  },
+  "auth": {
+    "or": "or",
+    "backToLogin": "Back to sign in",
+    "next": "Next",
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Muhammad Ahmed",
+      "nameHint": "You can use a nickname.",
+      "email": "Email address",
+      "emailPlaceholder": "example123@gmail.com",
+      "password": "Password",
+      "passwordPlaceholder": "XXXXXXXXXXXX",
+      "passwordHint": "At least 8 characters, with a letter and a number.",
+      "confirmPassword": "Confirm password",
+      "phone": "Phone number",
+      "phonePlaceholder": "+970 59 000 0000",
+      "affiliation": "Media outlet",
+      "specialty": "Journalistic specialty",
+      "choose": "Choose",
+      "credential": "Press ID or professional accreditation",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "options": {
+      "INSTITUTION": "Media organization",
+      "FREELANCE": "Freelance journalist",
+      "FIELD_REPORTER": "Field reporter",
+      "DOCUMENTATION_RESEARCHER": "Documentation researcher"
+    },
+    "terms": {
+      "sentence": "I agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy>",
+      "plain": "I agree to the Terms of Use and Privacy Policy"
+    },
+    "upload": {
+      "attach": "Attach file",
+      "hint": "PDF, JPG, PNG - up to 10MB",
+      "uploading": "Uploading… {percent}%",
+      "replace": "Replace file",
+      "remove": "Remove file",
+      "done": "File attached"
+    },
+    "login": {
+      "metaTitle": "Sign in",
+      "title": "Sign in",
+      "subtitle": "Welcome back. Continue preserving memory and access testimonies and maps.",
+      "remember": "Remember me",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "google": "Sign in with Google",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create account",
+      "googleError": "Google sign-in didn't work. Please try again."
+    },
+    "choose": {
+      "metaTitle": "Choose account type",
+      "title": "How would you like to participate in Gaza Memory?",
+      "subtitle": "Choose the account type you want to use: witness, journalist, or documenter.",
+      "witness": "Witness",
+      "witnessDescription": "I have a testimony or story I want to document and share safely.",
+      "journalist": "Journalist / Documenter",
+      "journalistDescription": "I document events and publish testimonies and information from trusted sources.",
+      "guest": "Continue as a guest",
+      "continue": "Continue"
+    },
+    "register": {
+      "metaTitle": "Create account",
+      "title": "Create account",
+      "subtitle": "Join the memory and documentation community",
+      "journalistSubtitle": "Create a professional space to upload interviews, reports, and contribute to documenting memory.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "onboarding": {
+      "metaTitle": "Complete your account",
+      "journalistSubtitle": "Complete your professional details to upload interviews, reports, and contribute to documenting memory.",
+      "submit": "Complete account"
+    },
+    "forgot": {
+      "metaTitle": "Forgot password",
+      "title": "Forgot password?",
+      "subtitle": "Enter your email and we'll send you a code to reset your password."
+    },
+    "otp": {
+      "metaTitle": "Verification code",
+      "title": "Verification code",
+      "subtitle": "Enter the 6-digit verification code we sent to your email.",
+      "sentTo": "Sent to {email}",
+      "label": "Verification code",
+      "resend": "Resend code",
+      "resent": "We sent a new code to your email.",
+      "noEmail": "This step has expired. Please start again."
+    },
+    "reset": {
+      "metaTitle": "New password",
+      "title": "New password",
+      "subtitle": "Choose a new password for your account.",
+      "password": "New password",
+      "submit": "Save password"
+    },
+    "welcome": {
+      "metaTitle": "Success",
+      "title": "Success",
+      "subtitle": "Welcome to Gaza Memory. You can now start exploring testimonies.",
+      "pending": "Your journalist application is under review. We'll let you know once it's approved.",
+      "resetSubtitle": "Your password was changed. Sign in with your new password.",
+      "goToPlatform": "Go to platform"
+    },
+    "application": {
+      "metaTitle": "Journalist application",
+      "title": "Journalist application",
+      "status": "Status",
+      "PENDING": "Under review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "pendingNote": "We're reviewing your details and press credentials and will let you know.",
+      "approvedNote": "Your journalist account is approved. You can now use the documentation tools.",
+      "rejectedNote": "We couldn't approve your application. Update your details or attach a new file, then resubmit.",
+      "reason": "Reason",
+      "submittedAt": "Submitted",
+      "credential": "Attached file",
+      "download": "Download",
+      "keepFile": "Leave empty to keep the current file.",
+      "resubmit": "Resubmit",
+      "resubmitted": "Your application was sent for review again."
+    },
+    "errors": {
+      "checkFields": "Please check the highlighted fields.",
+      "generic": "Something went wrong. Please try again.",
+      "tooMany": "Too many attempts. Try again in {minutes} min.",
+      "invalidCredentials": "Incorrect email or password.",
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter your password.",
+      "passwordShort": "Password must be at least 8 characters.",
+      "passwordLong": "Password is too long.",
+      "passwordWeak": "Use at least one letter and one number.",
+      "passwordMismatch": "Passwords don't match.",
+      "nameShort": "Enter at least 2 characters.",
+      "nameLong": "Name is too long.",
+      "otpInvalid": "Enter the 6-digit code.",
+      "otpWrong": "That code isn't right.",
+      "otpExpired": "This code has expired. Request a new one.",
+      "otpLocked": "Too many wrong attempts. Request a new code.",
+      "phoneInvalid": "Enter a valid phone number.",
+      "termsRequired": "You need to accept the terms and privacy policy.",
+      "affiliationRequired": "Choose your media outlet.",
+      "specialtyRequired": "Choose your specialty.",
+      "credentialRequired": "Attach your press ID or accreditation.",
+      "credentialInvalid": "This file isn't valid. Attach a PDF or a JPG/PNG image.",
+      "credentialTooLarge": "The file is larger than 10MB.",
+      "credentialType": "Only PDF, JPG or PNG files are accepted.",
+      "uploadUnavailable": "File uploads are unavailable right now.",
+      "uploadFailed": "The file couldn't be uploaded. Please try again.",
+      "flowExpired": "This step has expired. Please start again.",
+      "resetExpired": "Your reset session expired. Request a new code.",
+      "alreadyFinalized": "Your account is already set up.",
+      "notEditable": "This application can't be changed right now.",
+      "roleRequired": "Choose an account type."
+    }
+  },
+  "email": {
+    "brand": "Gaza Memory",
+    "verify": {
+      "subject": "Your verification code — Gaza Memory",
+      "intro": "Use this code to verify your email:"
+    },
+    "reset": {
+      "subject": "Your password reset code — Gaza Memory",
+      "intro": "Use this code to reset your password:"
+    },
+    "otpExpires": "The code expires in {minutes} minutes.",
+    "ignore": "If you didn't request this, you can ignore this email.",
+    "exists": {
+      "subject": "You already have an account — Gaza Memory",
+      "intro": "Someone asked to create a new account with this email, but you already have one. If it was you, sign in or reset your password.",
+      "login": "Sign in",
+      "reset": "Reset password"
+    }
   }
 }

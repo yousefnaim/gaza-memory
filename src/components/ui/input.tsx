@@ -31,12 +31,24 @@ type InputProps = Omit<React.ComponentProps<"input">, "size"> &
     status?: "success";
     startIcon?: IconName;
     endIcon?: IconName;
+    /** Interactive element after the input (e.g. the password visibility toggle). */
+    endAdornment?: React.ReactNode;
     /** Class for the outer frame (width, margins). */
     className?: string;
     inputClassName?: string;
   };
 
-function Input({ className, inputClassName, size = "md", status, startIcon, endIcon, type, ...props }: InputProps) {
+function Input({
+  className,
+  inputClassName,
+  size = "md",
+  status,
+  startIcon,
+  endIcon,
+  endAdornment,
+  type,
+  ...props
+}: InputProps) {
   return (
     <div
       data-slot="input-frame"
@@ -55,6 +67,7 @@ function Input({ className, inputClassName, size = "md", status, startIcon, endI
         {...props}
       />
       {endIcon && <Icon name={endIcon} />}
+      {endAdornment}
     </div>
   );
 }

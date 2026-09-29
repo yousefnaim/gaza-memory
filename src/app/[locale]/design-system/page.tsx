@@ -4,7 +4,8 @@ import { hasLocale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { use } from "react";
 
-import { SiteHeader } from "@/components/layout/site-header";
+import { AppHeader } from "@/features/auth/components/app-header";
+import { AuthShowcase } from "@/features/design-system/components/auth-showcase";
 import { ButtonShowcase } from "@/features/design-system/components/button-showcase";
 import { ControlsShowcase } from "@/features/design-system/components/controls-showcase";
 import { ColorPalette, RadiusAndSpacing, TypographyScale } from "@/features/design-system/components/foundations";
@@ -32,7 +33,7 @@ export default function DesignSystemPage({ params }: PageProps<"/[locale]/design
 
   return (
     <>
-      <SiteHeader />
+      <AppHeader />
       <main className="mx-auto w-full max-w-6xl px-4 py-10">
         <h1 className="text-display-3xl font-bold">{t("title")}</h1>
         <p className="mt-2 text-display-lg text-muted-foreground">{t("subtitle")}</p>
@@ -42,6 +43,7 @@ export default function DesignSystemPage({ params }: PageProps<"/[locale]/design
         <ButtonShowcase />
         <InputShowcase />
         <ControlsShowcase />
+        <AuthShowcase />
         <IconShowcase />
       </main>
     </>
