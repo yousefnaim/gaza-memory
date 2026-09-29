@@ -50,7 +50,7 @@ export function AccountTypeLinks({ next }: { next?: string }) {
 
   return (
     <div className="flex w-full flex-col items-center gap-6 sm:gap-12">
-      <div className="flex w-full flex-col items-center justify-center gap-4 sm:flex-row">
+      <div className="flex w-full flex-col items-center justify-center gap-4 sm:flex-row sm:items-stretch">
         {cards.map((card) => (
           <Link
             key={card.value}
@@ -108,7 +108,7 @@ export function AccountTypeOnboarding({ next }: { next?: string }) {
             setRoleError(undefined);
           }}
           aria-label={t("choose.title")}
-          className="flex w-full flex-col items-center justify-center gap-4 sm:flex-row"
+          className="flex w-full flex-col items-center justify-center gap-4 sm:flex-row sm:items-stretch"
         >
           {cards.map((card) => (
             <ChoiceCard
