@@ -53,6 +53,63 @@
   --color-upload-border: var(--upload-border);
   --color-divider-subtle: var(--divider-subtle);
   --color-scrim: var(--scrim);
+  --color-page: var(--page);
+  --color-card-heading: var(--card-heading);
+  --color-card-border: var(--card-border);
+  --color-meta: var(--meta);
+  --color-meta-subtle: var(--meta-subtle);
+  --color-live: var(--live);
+  --color-urgent: var(--urgent);
+  --color-humanitarian: var(--humanitarian);
+  --color-witness-heading: var(--witness-heading);
+  --color-witness-foreground: var(--witness-foreground);
+  --color-witness-muted: var(--witness-muted);
+  --color-hero-muted: var(--hero-muted);
+  --color-faq-foreground: var(--faq-foreground);
+  --color-cta: var(--cta);
+  --color-cta-muted: var(--cta-muted);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info-subtle: var(--info-subtle);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-strong-foreground: var(--strong-foreground);
+  --color-hairline: var(--hairline);
+  --color-filter-border: var(--filter-border);
+  --color-filter-divider: var(--filter-divider);
+  --color-filter-label: var(--filter-label);
+  --color-apply: var(--apply);
+  --color-apply-hover: var(--apply-hover);
+  --color-reset: var(--reset);
+  --color-reset-foreground: var(--reset-foreground);
+  --color-map-canvas: var(--map-canvas);
+  --color-map-canvas-border: var(--map-canvas-border);
+  --color-tile: var(--tile);
+  --color-governorate-badge: var(--governorate-badge);
+  --color-governorate-badge-border: var(--governorate-badge-border);
+  --color-governorate-badge-foreground: var(--governorate-badge-foreground);
+  --color-top-badge: var(--top-badge);
+  --color-top-badge-border: var(--top-badge-border);
+  --color-top-badge-foreground: var(--top-badge-foreground);
+  --color-personal-pill: var(--personal-pill);
+  --color-testimony-border: var(--testimony-border);
+  --color-pager-border: var(--pager-border);
+  --color-pager-foreground: var(--pager-foreground);
+  --color-pager-muted: var(--pager-muted);
+  --color-pager-active: var(--pager-active);
+  --color-hero-subtle: var(--hero-subtle);
+  --color-vision-heading: var(--vision-heading);
+  --color-vision-foreground: var(--vision-foreground);
+  --color-vision-icon: var(--vision-icon);
+  --color-mission-icon: var(--mission-icon);
+  --color-quote: var(--quote);
+  --color-quote-border: var(--quote-border);
+  --color-quote-foreground: var(--quote-foreground);
+  --color-quote-accent: var(--quote-accent);
+  --color-why: var(--why);
+  --color-why-check: var(--why-check);
+  --color-why-image-border: var(--why-image-border);
+  --color-section-ivory: var(--section-ivory);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -142,4 +199,20 @@
 
 @utility bg-scrim-gradient {
   background-image: var(--scrim-gradient);
+}
+
+@utility bg-hero-scrim {
+  background-image: var(--hero-scrim);
+}
+
+@utility bg-cta-gradient {
+  background-image: var(--cta-gradient);
+}
+
+@utility bg-quote-glow {
+  background-image: var(--quote-glow);
+}
+
+@utility bg-map-glow {
+  background-image: var(--map-glow);
 }

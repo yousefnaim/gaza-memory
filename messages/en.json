@@ -70,7 +70,10 @@
     "logo": "Logo",
     "toast": "Toast",
     "toastMessage": "Saved successfully",
-    "auth": "Sign-in & registration"
+    "auth": "Sign-in & registration",
+    "accordion": "Accordion",
+    "accordionQuestion": "Is my testimony published right away?",
+    "accordionAnswer": "No. Every testimony gets a short review by the documentation team before it goes live."
   },
   "nav": {
     "label": "Main navigation",
@@ -262,5 +265,383 @@
     },
     "otpExpires": "The code expires in {minutes} minutes.",
     "ignore": "If you didn't request this, you can ignore this email."
+  },
+  "home": {
+    "meta": {
+      "title": "Home"
+    },
+    "hero": {
+      "title": "Your voice is part of Gaza's memory",
+      "subtitle": "Every story from Gaza is a living testimony to what people endure. By sharing yours, you help preserve the memory of places, events and people as a trusted source for generations to come."
+    },
+    "about": {
+      "title": "About <accent>us</accent>",
+      "heading": "<accent>Gaza Memory</accent>… because what happened deserves to be <accent>remembered</accent>",
+      "p1": "Gaza Memory is a digital platform that preserves testimonies, stories and materials related to events in Gaza, organized in an archive that is easy to search, explore and return to.",
+      "p2": "We believe every event has a story, every photo a context, and every place a memory worth keeping. So we collect written, audio and video testimonies and link them to places, dates and events, so these materials are never scattered or lost.",
+      "p3": "Our goal is not only to store content but to turn it into an organized, connected memory that helps people, researchers, journalists and documenters understand events and reach related materials more clearly and easily.",
+      "more": "Read more",
+      "imageAlt": "A destroyed building with birds flying over it at sunset"
+    },
+    "audiences": {
+      "witness": {
+        "title": "Witness",
+        "lead": "For anyone who lived through Gaza and wants to share their testimony.",
+        "body": "Share your personal story as photos or videos, and it will be kept in Gaza's collective memory.",
+        "cta": "Share a story"
+      },
+      "journalist": {
+        "title": "Journalist",
+        "lead": "For journalists documenting a report or news piece and linking it to sources.",
+        "body": "Create reports, add entities and materials, and link them to the verified testimonies and photos on the platform.",
+        "cta": "Create a report"
+      }
+    },
+    "share": {
+      "title": "Share your testimony about Gaza",
+      "subtitle": "Every testimony, photo and video is part of the memory. Share your account so we can keep it for future generations — choose how you'd like to share."
+    },
+    "stories": {
+      "title": "Latest <accent>documented</accent> stories",
+      "subtitle": "The newest verified field reports and accounts on the platform",
+      "viewAll": "View all stories",
+      "filters": "Filter stories",
+      "read": "Read the report",
+      "views": "{count} views",
+      "empty": "No stories in this category yet.",
+      "error": "Couldn't load stories. Please try again.",
+      "categories": {
+        "all": "All",
+        "field": "Field documentation",
+        "urgent": "Urgent",
+        "humanitarian": "Humanitarian",
+        "environment": "Environment"
+      },
+      "ago": {
+        "now": "Just now",
+        "minutes": "{count, plural, one {1 minute ago} other {{n} minutes ago}}",
+        "hours": "{count, plural, one {1 hour ago} other {{n} hours ago}}",
+        "days": "{count, plural, one {1 day ago} other {{n} days ago}}"
+      }
+    },
+    "places": {
+      "north-gaza": "North Gaza",
+      "gaza": "Gaza",
+      "deir-al-balah": "Deir al-Balah",
+      "khan-younis": "Khan Younis",
+      "rafah": "Rafah",
+      "jabalia": "Jabalia"
+    },
+    "faq": {
+      "title": "Questions <accent>everyone asks</accent>",
+      "subtitle": "Answers to the most common questions. Have another one? Contact us directly.",
+      "items": {
+        "anonymous": {
+          "q": "Can I share my testimony without revealing my identity?",
+          "a": "Yes. You can publish under a pseudonym or without a name, and your personal details are never shown to visitors. We only keep what's needed to verify and protect your testimony."
+        },
+        "materials": {
+          "q": "What kinds of material can I upload?",
+          "a": "You can write your testimony, record it as audio, or upload related photos and videos, adding the place and date to link it to events."
+        },
+        "publishing": {
+          "q": "Is my testimony published right away?",
+          "a": "No. Every testimony gets a short review by the documentation team before it goes live, to keep the content safe and protect the people in it."
+        },
+        "verification": {
+          "q": "How are testimonies and events verified?",
+          "a": "We cross-check each testimony against available sources such as dates, places, other testimonies and verified press material, and show the verification status on every published item."
+        },
+        "editing": {
+          "q": "Can I edit or delete my testimony after submitting it?",
+          "a": "Yes. You can edit your testimony or ask for it to be removed at any time from “My stories”; edits are reviewed before they appear."
+        },
+        "journalists": {
+          "q": "Can journalists use the platform?",
+          "a": "Yes. Journalists can create a journalist account; once approved, they can prepare reports and link them to the verified testimonies and materials on the platform."
+        }
+      }
+    },
+    "cta": {
+      "title": "Every testimony saves a piece of memory",
+      "body": "It might be a photo on your phone, a voice recording, a story you write, or a memory tied to a place… your contribution helps build a human archive that keeps these details from being lost."
+    }
+  },
+  "footer": {
+    "tagline": "An independent humanitarian platform preserving Gaza's collective memory",
+    "social": "Our social accounts",
+    "pages": "Pages",
+    "testimonies": "Testimonies",
+    "share": "Share your story",
+    "myStories": "My stories",
+    "platform": "Platform",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "contactUs": "Contact us",
+    "rights": "All rights reserved © {year} Gaza Memory"
+  },
+  "actions": {
+    "add": "Add a testimony",
+    "explore": "Explore testimonies"
+  },
+  "map": {
+    "meta": {
+      "title": "Map"
+    },
+    "banner": {
+      "title": "The interactive map documenting Gaza",
+      "body": "Explore Gaza's memory place by place: browse living testimonies, visual material and documented incidents across governorates and neighbourhoods, connecting people to place and time and keeping the truth from fading."
+    },
+    "preview": {
+      "title": "Interactive map of Gaza's cities",
+      "hint": "Tap any city to see its key events and facts",
+      "summary": "Scene summary",
+      "live": "Live update",
+      "reportsToday": "Reports today",
+      "casualties": "Casualties in the city",
+      "destruction": "Destruction",
+      "testimonies": "Testimonies",
+      "details": "View details"
+    },
+    "canvas": {
+      "title": "Interactive map of Gaza's cities",
+      "hint": "Tap any city to see its key events and facts",
+      "label": "Map of the Gaza Strip"
+    },
+    "cities": {
+      "north-gaza": "North Gaza",
+      "gaza": "Gaza",
+      "middle": "Middle Area",
+      "khan-younis": "Khan Younis",
+      "rafah": "Rafah"
+    },
+    "fullNames": {
+      "north-gaza": "North Gaza",
+      "gaza": "Gaza City",
+      "middle": "Middle Area",
+      "khan-younis": "Khan Younis",
+      "rafah": "Rafah"
+    },
+    "governorates": {
+      "north-gaza": "North Gaza Governorate",
+      "gaza": "Gaza Governorate",
+      "middle": "Middle Area Governorate",
+      "khan-younis": "Khan Younis Governorate",
+      "rafah": "Rafah Governorate"
+    },
+    "popup": {
+      "stories": "{count} stories",
+      "destruction": "Destruction {value}%"
+    },
+    "overview": {
+      "title": "Overall",
+      "cityTitle": "{city} totals",
+      "live": "Live update",
+      "testimonies": "Testimonies",
+      "visualMaterials": "Visual material",
+      "destruction": "Destruction",
+      "casualties": "Casualties"
+    },
+    "detail": {
+      "top": "Most documented",
+      "close": "Close city card",
+      "testimonies": "Testimonies",
+      "visualMaterials": "Visual material",
+      "incidents": "Documented incidents",
+      "stories": "Documented stories",
+      "archive": "Explore the full city archive"
+    },
+    "filters": {
+      "label": "Filter testimonies",
+      "city": "Cities",
+      "allCities": "All cities",
+      "type": "Documentation",
+      "allTypes": "All types",
+      "event": "Event",
+      "allEvents": "All events",
+      "sort": "Sort",
+      "clear": "Clear",
+      "apply": "Apply",
+      "reset": "Reset",
+      "sorts": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "most-viewed": "Most viewed"
+      }
+    },
+    "events": {
+      "title": "Events in this city",
+      "allTitle": "Events across Gaza's cities",
+      "subtitle": "Explore selected content from Gaza's cities and meet the people and places at the heart of events.",
+      "empty": "No testimonies match these filters yet."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}"
+    },
+    "cta": {
+      "title": "Every place in Gaza has an undying story",
+      "body": "Explore the map and discover the places and faces at the heart of Palestinian identity, or document your testimony to preserve the facts in the record of human history."
+    }
+  },
+  "testimonies": {
+    "types": {
+      "personal": "Personal testimony",
+      "video": "Video",
+      "audio": "Audio",
+      "photo": "Photos",
+      "report": "Press report"
+    },
+    "events": {
+      "bombing": "Bombing",
+      "displacement": "Displacement",
+      "siege": "Siege & famine",
+      "loss": "Loss",
+      "daily-life": "Daily life"
+    },
+    "places": {
+      "gaza-city": "Gaza City",
+      "shujaiya": "Shujaiya",
+      "north-gaza": "North Gaza",
+      "beit-lahia": "Beit Lahia",
+      "bureij": "Bureij camp",
+      "khan-younis": "Khan Younis",
+      "rafah": "Rafah"
+    },
+    "read": "Read testimony",
+    "save": "Save testimony",
+    "saved": "Remove from saved"
+  },
+  "shareTypes": {
+    "text": {
+      "title": "Write text",
+      "description": "Write your testimony or story in your own words to keep it safe"
+    },
+    "voice": {
+      "title": "Voice recording",
+      "description": "Record your testimony and tell your story your way"
+    },
+    "image": {
+      "title": "Upload a photo",
+      "description": "Share a photo that holds a memory or documents an event"
+    },
+    "video": {
+      "title": "Upload a video",
+      "description": "Share a video that captures an unforgettable moment or testimony"
+    },
+    "start": "Start now"
+  },
+  "about": {
+    "meta": {
+      "title": "About",
+      "description": "Gaza Memory is a digital platform that preserves people's testimonies, stories and materials tied to places and events in an organized, open archive."
+    },
+    "hero": {
+      "title": "About Gaza Memory",
+      "subtitle": "Gaza Memory is a digital platform that preserves people's testimonies and experiences, collecting and documenting stories, photos, recordings and materials tied to places and events in an organized, open archive for witnesses, researchers and future generations."
+    },
+    "intro": {
+      "title": "About <accent>us</accent>",
+      "heading": "We keep <accent>stories…</accent> because memory is part of the <accent>truth</accent>",
+      "p1": "Gaza Memory is a digital platform that preserves testimonies, stories and materials related to events in Gaza, organized in an archive that is easy to search, explore and return to.",
+      "p2": "We believe every event has a story, every photo a context, and every place a memory worth keeping. So we collect written, audio and video testimonies and link them to places, dates and events, so these materials are never scattered or lost.",
+      "p3": "Our goal is not only to store content but to turn it into an organized, connected memory that helps people, researchers, journalists and documenters understand events and reach related materials more clearly and easily.",
+      "imageAlt": "A smiling girl holding a flower, sitting among the rubble"
+    },
+    "vision": {
+      "title": "Our vision",
+      "body": "For Gaza Memory to become a lasting digital archive that preserves the human experience, links stories to places and events, and helps future generations, researchers and media reach a fuller, clearer picture."
+    },
+    "mission": {
+      "title": "Our mission",
+      "body": "To offer a space where people can share their testimonies and materials with respect for their privacy and choices, then organize, classify and review these contributions into a trusted archive that is easy to explore."
+    },
+    "quote": {
+      "line1": "We don't only keep the events…",
+      "line2": "We keep how people lived them."
+    },
+    "steps": {
+      "title": "From your testimony to the <accent>archive</accent>… in four steps",
+      "subtitle": "A simple journey that turns your story and materials into part of Gaza's memory",
+      "share": {
+        "title": "Share your story",
+        "body": "Write your testimony or send a voice recording, photo or video, and add what you know about the place and date."
+      },
+      "review": {
+        "title": "Review & verify",
+        "body": "We review each contribution for complete information, safe content and a level of documentation fit to publish."
+      },
+      "organize": {
+        "title": "Organize & archive",
+        "body": "Materials are classified by place, date, topic and content type, making them easier to search and explore."
+      },
+      "archive": {
+        "title": "Preserve & share",
+        "body": "The testimony is kept in the archive and published according to the privacy and consent its owner chooses."
+      }
+    },
+    "share": {
+      "title": "Share your testimony about Gaza",
+      "subtitle": "Every testimony, photo and video is part of the memory. Share your account so we can keep it for future generations — choose how you'd like to share.",
+      "tips": {
+        "title": "Tips before you share",
+        "share": {
+          "title": "Share what you have",
+          "body": "Every testimony matters, however simple it seems."
+        },
+        "safety": {
+          "title": "Stay safe",
+          "body": "Don't share details that could put you at risk."
+        },
+        "privacy": {
+          "title": "Respect privacy",
+          "body": "Ask the people who appear in the material first."
+        },
+        "details": {
+          "title": "Focus on the key details",
+          "body": "State the place, date and context clearly."
+        },
+        "responsibility": {
+          "title": "Your contribution is a trust",
+          "body": "We review materials carefully and protect their owners' rights."
+        }
+      }
+    },
+    "why": {
+      "badge": "Why we founded Gaza Memory",
+      "title": "Because some details may vanish\nif they aren't kept today",
+      "body": "Over time the details of a story can fade and the finer points of personal experience can disappear, so we set out to:",
+      "points": {
+        "preserve": "Preserve testimonies before their details are lost.",
+        "context": "Link every story to its place, date and context.",
+        "organize": "Organize photos, videos and recordings in a searchable archive.",
+        "privacy": "Protect the privacy of witnesses and respect their choices.",
+        "access": "Make publishable materials easy to reach for researchers, journalists and the public."
+      },
+      "imageAlt": "A historic minaret and old buildings in Gaza"
+    },
+    "audiences": {
+      "title": "Who is this platform for?",
+      "witness": {
+        "title": "Witnesses & users",
+        "body": "To keep their experience, family story or own material"
+      },
+      "journalist": {
+        "title": "Journalists",
+        "body": "To search testimonies and see a story's wider context"
+      },
+      "researcher": {
+        "title": "Researchers",
+        "body": "To study materials by place, date and topic"
+      },
+      "generations": {
+        "title": "Future generations",
+        "body": "So this memory stays readable and explorable"
+      }
+    }
   }
 }

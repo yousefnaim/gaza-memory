@@ -55,6 +55,49 @@
   --color-mint-100: #e0eae4;
   --color-stone-200: #dddcd9;
 
+  /* Colors used by the home page (Figma page "user", frame 106:11269). */
+  --color-cream-50: #fdfcf8;
+  --color-forest-50: #e5ece7;
+  --color-forest-300: #9aa49e;
+  --color-forest-500: #6f7b74;
+  --color-forest-600: #237b50;
+  --color-forest-950: #142019;
+  --color-moss-600: #4a6a4a;
+  --color-moss-700: #3a5a3a;
+  --color-moss-900: #1a3a1a;
+  --color-rust-600: #c05621;
+  --color-steel-600: #5b6165;
+  --color-ash-300: #d1d5db;
+  --color-pine-700: #123321;
+  --color-pine-800: #0d2a1b;
+  --color-pine-900: #0a2315;
+  --color-pine-950: #022c22;
+  --color-glow-400: #3fbf7f;
+
+  /* Colors used by the map page (Figma page "user", frame 201:7399). */
+  --color-cool-50: #f9fafb;
+  --color-cool-100: #f3f4f6;
+  --color-cool-200: #e5e7eb;
+  --color-cool-400: #9ca3af;
+  --color-cool-700: #374151;
+  --color-cool-900: #111827;
+  --color-navy-700: #334155;
+  --color-navy-900: #0f172a;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-leaf-700: #15803d;
+  --color-leaf-800: #166534;
+  --color-mist-50: #eef7f1;
+
+  /* Colors used by the about page (Figma page "user", frame 190:2051). */
+  --color-emerald-300: #6ee7b7;
+  --color-ivory-50: #faf9f6;
+  --color-sage-500: #5c6660;
+  --color-sage-900: #26322c;
+  --color-fern-700: #2d5a2d;
+
   --color-success-50: #edf7ee;
   --color-success-100: #c8e6c9;
   --color-success-200: #addaaf;
@@ -132,4 +175,13 @@
   --shadow-focus: 0 4px 12px rgb(27 94 53 / 0.3);
   --shadow-dropdown: 0 4px 6px rgb(0 0 0 / 0.1);
   --shadow-upload: 0 2px 8px rgb(27 94 53 / 0.06);
+  /* Home cards (story / share-type) and floating map panels. */
+  --shadow-card: 0 5px 18px rgb(22 59 36 / 0.08);
+  --shadow-floating: 0 10px 28px rgb(16 41 25 / 0.16);
+  /* Map page: canvas, city inspection card and small raised buttons. */
+  --shadow-canvas: 0 8px 10px -6px rgb(0 0 0 / 0.1), 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  --shadow-popover: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --shadow-raised: 0 1px 1px rgb(0 0 0 / 0.05);
+  --shadow-action: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.05);
 }

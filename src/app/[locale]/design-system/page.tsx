@@ -4,6 +4,7 @@ import { hasLocale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { use } from "react";
 
+import { SiteFooter } from "@/components/layout/site-footer";
 import { AppHeader } from "@/features/auth/components/app-header";
 import { AuthShowcase } from "@/features/design-system/components/auth-showcase";
 import { ButtonShowcase } from "@/features/design-system/components/button-showcase";
@@ -46,6 +47,7 @@ export default function DesignSystemPage({ params }: PageProps<"/[locale]/design
         <AuthShowcase />
         <IconShowcase />
       </main>
+      <SiteFooter />
     </>
   );
 }

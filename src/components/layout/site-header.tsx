@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 
 import { AccountMenu } from "@/components/layout/account-menu";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { NavLink } from "@/components/layout/nav-link";
 import { BrandLockup } from "@/components/shared/brand-lockup";
 import { LanguageToggle } from "@/components/shared/language-toggle";
 import { Button } from "@/components/ui/button";
@@ -45,13 +46,9 @@ export function SiteHeader({ viewer, signOutAction, className }: SiteHeaderProps
         <BrandLockup />
         <nav aria-label={t("label")} className="hidden items-center gap-8 xl:flex">
           {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className="text-sm leading-[21px] text-nav-foreground outline-none hover:text-primary focus-visible:text-primary focus-visible:underline"
-            >
+            <NavLink key={item.key} href={item.href}>
               {t(item.key)}
-            </Link>
+            </NavLink>
           ))}
         </nav>
       </div>

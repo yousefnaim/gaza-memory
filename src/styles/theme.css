@@ -67,6 +67,84 @@
   --scrim: rgb(0 0 0 / 0.3);
   --scrim-gradient: linear-gradient(117.15deg, rgb(0 0 0 / 0.3) 53.873%, rgb(255 255 255 / 0.06) 75.196%);
 
+  /* Home page (Figma "الرئيسية", node 106:11269). */
+  --page: var(--color-cream-50);
+  --card-heading: var(--color-forest-950);
+  --card-border: var(--color-forest-50);
+  --meta: var(--color-forest-500);
+  --meta-subtle: var(--color-forest-300);
+  --live: var(--color-forest-600);
+  --urgent: var(--color-rust-600);
+  --humanitarian: var(--color-steel-600);
+  --witness-heading: var(--color-moss-900);
+  --witness-foreground: var(--color-moss-600);
+  --witness-muted: var(--color-moss-700);
+  --hero-muted: var(--color-primary-50);
+  --faq-foreground: var(--color-neutral-900);
+  --cta: var(--color-pine-950);
+  --cta-muted: var(--color-ash-300);
+  --footer: var(--color-gray-900);
+  --footer-foreground: var(--color-white);
+  /* Share-type icon tiles. */
+  --warning-subtle: var(--color-warning-50);
+  --info-subtle: var(--color-info-50);
+  --destructive-subtle: var(--color-error-50);
+  /* Hero photo scrim and the CTA banner gradient. */
+  --hero-scrim:
+    linear-gradient(92.59deg, rgb(255 255 255 / 0.02) 51.007%, rgb(23 34 28 / 0.3) 93.18%),
+    linear-gradient(94.7deg, rgb(255 255 255 / 0.04) 0.227%, rgb(26 26 26 / 0.2) 0.235%);
+  --cta-gradient: linear-gradient(to top, var(--color-pine-900), var(--color-pine-800) 50%, var(--color-pine-700));
+  /* Soft halo behind the selected map pin. */
+  --map-glow: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-glow-400) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-glow-400) 18%, transparent) 45%,
+    transparent 70%
+  );
+
+  /* Map page (Figma "الخريطة", node 201:7399). */
+  --strong-foreground: var(--color-cool-900);
+  --hairline: var(--color-cool-100);
+  --filter-border: var(--color-cool-200);
+  --filter-divider: var(--color-mint-100);
+  --filter-label: var(--color-gray-500);
+  --apply: var(--color-leaf-800);
+  --apply-hover: var(--color-leaf-700);
+  --reset: var(--color-cool-100);
+  --reset-foreground: var(--color-cool-700);
+  --map-canvas: var(--color-navy-900);
+  --map-canvas-border: var(--color-navy-700);
+  --tile: var(--color-cool-50);
+  --governorate-badge: color-mix(in srgb, var(--color-leaf-800) 90%, transparent);
+  --governorate-badge-border: color-mix(in srgb, var(--color-leaf-700) 50%, transparent);
+  --governorate-badge-foreground: var(--color-emerald-200);
+  --top-badge: var(--color-emerald-50);
+  --top-badge-border: color-mix(in srgb, var(--color-emerald-200) 60%, transparent);
+  --top-badge-foreground: var(--color-emerald-700);
+  --personal-pill: var(--color-mist-50);
+  --testimony-border: color-mix(in srgb, var(--color-mint-100) 70%, transparent);
+  --pager-border: var(--color-cool-200);
+  --pager-foreground: var(--color-cool-700);
+  --pager-muted: var(--color-cool-400);
+  --pager-active: var(--color-emerald-800);
+
+  /* About page (Figma "من نحن", node 190:2051). */
+  --hero-subtle: var(--color-cool-200);
+  --vision-heading: var(--color-sage-900);
+  --vision-foreground: var(--color-sage-500);
+  --vision-icon: var(--color-fern-700);
+  --mission-icon: var(--color-warning-800);
+  --quote: var(--color-pine-700);
+  --quote-border: var(--color-emerald-800);
+  --quote-foreground: var(--color-emerald-50);
+  --quote-accent: var(--color-emerald-300);
+  /* The tiny lighter ellipse at the ribbon centre (Figma radial fill). */
+  --quote-glow: radial-gradient(72px 9.3px at 50% 50%, #1c4f34 99%, transparent 100%);
+  --why: var(--color-primary-900);
+  --why-check: var(--color-primary-400);
+  --why-image-border: var(--color-cool-700);
+  --section-ivory: var(--color-ivory-50);
+
   --chart-1: var(--color-primary-500);
   --chart-2: var(--color-info-500);
   --chart-3: var(--color-success-400);
