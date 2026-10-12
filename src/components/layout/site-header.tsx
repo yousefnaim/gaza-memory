@@ -59,7 +59,10 @@ export function SiteHeader({ viewer, signOutAction, className }: SiteHeaderProps
         <LanguageToggle />
         {viewer ? (
           <>
-            <Button asChild className="hidden h-9 gap-2 px-4 text-xs-1 sm:inline-flex">
+            <Button
+              asChild
+              className="hidden h-9 gap-2 px-4 text-xs-1 text-primary-foreground hover:text-primary-foreground sm:inline-flex"
+            >
               <Link href="/share">
                 {t("addTestimony")}
                 <Icon name="plus" size={16} />
