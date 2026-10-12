@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { Icon } from "@/components/icons/icon";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,8 @@ import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { SHARE_KINDS, type ShareKind } from "../kinds";
+import { EMPTY_DETAILS, type DetailsValues } from "../schemas";
+import { DetailsStep } from "./details-step";
 import { Stepper, type ShareStep } from "./stepper";
 
 type ShareWizardProps = {
@@ -18,7 +20,11 @@ type ShareWizardProps = {
   initialStep: ShareStep;
   /** The "قبل أن تبدأ" card, rendered on the server. */
   aside: ReactNode;
+  /** The "احفظ السياق" card of the details step. */
+  detailsAside: ReactNode;
 };
+
+const DRAFT_KEY = "share-draft";
 
 /**
  * Step 1 of "إضافة شهادة" — "ماذا تريد أن تشاركه؟": a 2×2 grid of radio
@@ -26,11 +32,37 @@ type ShareWizardProps = {
  * "التالي". The choice and the step live in the URL so a refresh or a link
  * from the home page keeps them. Later steps plug into the same step list.
  */
-export function ShareWizard({ initialKind, initialStep, aside }: ShareWizardProps) {
+export function ShareWizard({ initialKind, initialStep, aside, detailsAside }: ShareWizardProps) {
   const t = useTranslations("share");
   const router = useRouter();
   const [kind, setKind] = useState<ShareKind | null>(initialKind);
   const [step, setStep] = useState<ShareStep>(initialStep);
+  const [details, setDetails] = useState<DetailsValues>(EMPTY_DETAILS);
+  const [file, setFile] = useState<File | null>(null);
+
+  // The draft survives a refresh within the tab (the file itself can't).
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(DRAFT_KEY);
+      // Restoring the tab's draft after hydration (reading it earlier would differ from the server render).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (saved) setDetails({ ...EMPTY_DETAILS, ...(JSON.parse(saved) as Partial<DetailsValues>) });
+    } catch {
+      /* storage unavailable: start empty */
+    }
+  }, []);
+
+  function edit(patch: Partial<DetailsValues>) {
+    setDetails((current) => {
+      const next = { ...current, ...patch };
+      try {
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }
 
   function go(next: ShareStep, nextKind: ShareKind | null = kind) {
     setStep(next);
@@ -135,17 +167,28 @@ export function ShareWizard({ initialKind, initialStep, aside }: ShareWizardProp
                 <p className="text-xs-2 text-hint">{t("note")}</p>
               </div>
             </form>
+          ) : step === "details" && kind ? (
+            <DetailsStep
+              kind={kind}
+              values={details}
+              file={file}
+              onChange={edit}
+              onFile={setFile}
+              onChangeKind={() => go("type")}
+              onBack={() => go("type")}
+              onNext={() => go("content")}
+            />
           ) : (
             <div className="flex flex-col items-start gap-4 py-8">
               <h2 className="text-display-xl font-bold text-strong-foreground">{t("later.title")}</h2>
               <p className="text-xs-1 text-description">{t("later.body")}</p>
-              <Button type="button" variant="secondary" onClick={() => go("type")} className="h-12 w-40">
+              <Button type="button" variant="secondary" onClick={() => go("details")} className="h-12 w-40">
                 {t("back")}
               </Button>
             </div>
           )}
         </div>
-        {aside}
+        {step === "details" ? detailsAside : aside}
       </div>
     </>
   );

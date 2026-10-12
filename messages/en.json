@@ -857,6 +857,80 @@
         "title": "Safe keeping",
         "body": "Your testimony is kept in a permanent archive for future generations."
       }
+    },
+    "details": {
+      "change": "Change",
+      "chosen": "Testimony type",
+      "kinds": {
+        "video": "Video testimony",
+        "image": "Photos and clips",
+        "voice": "Audio testimony",
+        "text": "Written testimony"
+      },
+      "title": {
+        "video": "Video testimony details",
+        "image": "Photos and clips details",
+        "voice": "Audio testimony details",
+        "text": "Written testimony details"
+      },
+      "subtitle": "Fill in the basics of your testimony. The more precise they are, the stronger its documentation.",
+      "fields": {
+        "title": "Testimony title",
+        "titlePlaceholder": "Write a short title that describes the testimony",
+        "date": "Date of the incident",
+        "governorate": "Governorate",
+        "governoratePlaceholder": "Choose the governorate",
+        "event": "Type of event",
+        "eventPlaceholder": "Choose the type of event",
+        "description": "Short description",
+        "descriptionPlaceholder": "Write a short summary of what your testimony contains ..."
+      },
+      "file": {
+        "video": {
+          "label": "Upload the video file",
+          "hint": "MP4, MOV or WebM — up to 500 MB"
+        },
+        "image": {
+          "label": "Upload photos or clips",
+          "hint": "JPG, PNG or MP4 — up to 100 MB"
+        },
+        "voice": {
+          "label": "Upload the audio recording",
+          "hint": "MP3, WAV or M4A — up to 100 MB"
+        },
+        "drop": "Drag the file here or click to choose",
+        "remove": "Remove file",
+        "replace": "Replace file"
+      },
+      "errors": {
+        "titleRequired": "Enter the testimony title",
+        "titleShort": "The title is too short (3 characters at least)",
+        "titleLong": "The title is too long (120 characters at most)",
+        "dateRequired": "Choose the date of the incident",
+        "dateFuture": "The date can't be in the future",
+        "dateOld": "The date isn't valid",
+        "governorateRequired": "Choose the governorate",
+        "eventRequired": "Choose the type of event",
+        "descriptionRequired": "Write a short description",
+        "descriptionShort": "The description is too short (20 characters at least)",
+        "descriptionLong": "The description is too long (1000 characters at most)",
+        "fileRequired": "Upload the file to continue",
+        "fileType": "This file type isn't supported",
+        "fileSize": "The file is larger than allowed"
+      },
+      "aside": {
+        "title": "Keep the context",
+        "body": "Precise details are what make a testimony a trusted reference.",
+        "tips": [
+          "Give the date and place as precisely as you remember them.",
+          "Choose a title that describes the event, not the person.",
+          "Avoid details that could put anyone at risk."
+        ]
+      },
+      "privacy": {
+        "title": "Important",
+        "body": "Your files are uploaded encrypted and are not published before review."
+      }
     }
   }
 }

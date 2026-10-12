@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { CITY_SLUGS, citySlugSchema, type CitySlug } from "@/lib/governorates";
+import { EVENT_TYPES } from "@/lib/taxonomy";
 
 /*
  * Testimonies: listed under the map ("أحداث هذه المدينة") and on the
@@ -14,7 +15,7 @@ export const testimonyTypeSchema = z.enum(TESTIMONY_TYPES);
 export type TestimonyType = z.infer<typeof testimonyTypeSchema>;
 
 /** "نوع الحدث" filter options, in display order. */
-export const EVENT_TYPES = ["bombing", "displacement", "siege", "loss", "daily-life"] as const;
+export { EVENT_TYPES };
 export const eventTypeSchema = z.enum(EVENT_TYPES);
 export type EventType = z.infer<typeof eventTypeSchema>;
 

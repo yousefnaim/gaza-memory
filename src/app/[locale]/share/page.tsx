@@ -7,6 +7,7 @@ import { CtaBanner } from "@/components/shared/cta-banner";
 import { Leaf } from "@/components/shared/leaf";
 import { AppHeader } from "@/features/auth/components/app-header";
 import { Assurances } from "@/features/share/components/assurances";
+import { ContextAside } from "@/features/share/components/context-aside";
 import { ShareAside } from "@/features/share/components/share-aside";
 import { ShareHero } from "@/features/share/components/share-hero";
 import { ShareWizard } from "@/features/share/components/share-wizard";
@@ -52,7 +53,12 @@ export default async function SharePage({ params, searchParams }: PageProps<"/[l
         <div className="relative mx-4 pb-12 lg:mx-[37px] lg:px-8">
           <Leaf className="-start-8 top-[207px]" />
           <Leaf className="-end-12 top-[500px]" />
-          <ShareWizard initialKind={kind} initialStep={current} aside={<ShareAside />} />
+          <ShareWizard
+            initialKind={kind}
+            initialStep={current}
+            aside={<ShareAside />}
+            detailsAside={<ContextAside />}
+          />
           <div className="mt-6">
             <Assurances />
           </div>
