@@ -24,6 +24,19 @@ export type TranscriptSegment = {
   end: number;
 };
 
+/** "المصدر وهوية الموثق" card. */
+export type VideoSource = {
+  name: string;
+  /** Who they are in relation to the event, in the author's words. */
+  description: string;
+  /** How it was documented: a key of `testimonies.source.methods`. */
+  method: "video" | "audio" | "personal" | "text";
+  /** ISO 8601 with offset; shown in Gaza time. */
+  recordedAt: string;
+  archivedAt: string;
+  reference: string;
+};
+
 export type VideoMedia = {
   poster: string;
   src?: string;
@@ -31,9 +44,18 @@ export type VideoMedia = {
   /** "السياق الميداني والملخص التنفيذي". */
   summary: string;
   transcript: TranscriptSegment[];
+  source: VideoSource;
 };
 
 const DEFAULT_MEDIA: VideoMedia = {
+  source: {
+    name: "أم ياسر",
+    description: "شاهد من حي الشجاعية",
+    method: "audio",
+    recordedAt: "2023-10-18T09:12:00+03:00",
+    archivedAt: "2023-10-19T14:40:00+03:00",
+    reference: "GM-2023-184",
+  },
   poster: "/testimonies/video-poster.jpg",
   markers: [
     { at: 31.65, tone: "flag" },
@@ -60,14 +82,14 @@ const DEFAULT_MEDIA: VideoMedia = {
     {
       speaker: "محمود حسونة (عنصر دفاع مدني)",
       topic: "نداء استغاثة ونقص المعدات",
-      text: '"نحن نعمل بإمكانيات الصفر. لا يوجد وقود لسيارات الإطفاء والإنقاذ، نقص حاد في الأكسجين والمعدات الهيدروليكية لقص الحديد. نطلب من المنظمات الدولية إدخال المعدات الثقيلة لإنقاذ أرواح العشرات الذين لا يزالون يصرخون تحت الركام. إذا تأخرت المساعدة أخريين سنفقدهم جميعاً خنقاً."',
+      text: '"نحن نعمل بإمكانيات الصفر. لا يوجد وقود لسيارات الإطفاء والإنقاذ، نقص حاد في الأكسجين والمعدات الهيدروليكية لقص الحديد. نطلب من المنظمات الدولية إدخال المعدات الثقيلة لإنقاذ أرواح العشرات الذين لا يزالون يصرخون تحت الركام. إذا تأخرت المساعدة لساعتين أخريين سنفقدهم جميعاً خنقاً."',
       start: 139,
       end: 252,
     },
     {
       speaker: "خاتمة التوثيق الميداني",
       topic: "رسالة أخيرة إلى العالم",
-      text: '"هذه الصور التي أنقلها ليست خبراً عاجلاً عابراً في نشرات التلفاز، هذه حياتنا كل دقيقة وكل ثانية نوثق هذه اللحظات كي لا يُقال يوماً أننا متنا في صمت دون أن يعرف العالم ما جرى لنا. من شمال غزة المحاصر.. نحن باقون هنا ما بقي الزعتر والزيتون."',
+      text: '"هذه الصور التي أنقلها ليست خبراً عاجلاً عابراً في نشرات التلفاز، هذه حياتنا كل دقيقة وكل ثانية. نوثق هذه اللحظات كي لا يُقال يوماً أننا مِتنا في صمت دون أن يعرف العالم ما جرى لنا. من شمال غزة المحاصر.. نحن باقون هنا ما بقي الزعتر والزيتون."',
       start: 253,
       end: 340,
     },

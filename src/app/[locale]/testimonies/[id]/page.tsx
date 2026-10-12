@@ -9,6 +9,7 @@ import { CtaBanner } from "@/components/shared/cta-banner";
 import { AppHeader } from "@/features/auth/components/app-header";
 import { BookmarkButton } from "@/features/testimonies/components/bookmark-button";
 import { RelatedVideos } from "@/features/testimonies/components/related-videos";
+import { SourceCard } from "@/features/testimonies/components/source-card";
 import { VideoProvider } from "@/features/testimonies/components/video-context";
 import { VideoHeader } from "@/features/testimonies/components/video-header";
 import { SummaryPanel, TranscriptPanel } from "@/features/testimonies/components/video-panels";
@@ -77,6 +78,15 @@ export default async function TestimonyPage({ params, searchParams }: PageProps<
                 <div className="flex min-w-0 flex-col gap-6 xl:col-span-8">
                   <SummaryPanel summary={video.summary} />
                   <TranscriptPanel segments={video.transcript} />
+                </div>
+                <div className="xl:col-span-4 xl:self-start">
+                  <SourceCard
+                    source={video.source}
+                    testimonyId={testimony.id}
+                    title={testimony.title}
+                    signedIn={!!viewer}
+                    saved={testimony.bookmarked}
+                  />
                 </div>
               </div>
               <RelatedVideos

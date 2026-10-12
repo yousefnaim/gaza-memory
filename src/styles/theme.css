@@ -103,6 +103,13 @@
   --segment-active: var(--color-lawn-50);
   --segment-active-border: var(--color-lawn-200);
   --segment-active-foreground: var(--color-navy-ink-900);
+  /* Source & identity card (Figma node 252:8710). */
+  --strong-ink: var(--color-navy-ink-900);
+  --source-name: var(--color-moss-ink-900);
+  --source-role: var(--color-moss-gray-500);
+  --solid-action: var(--color-pine-green-600);
+  --role-badge-border: var(--color-emerald-200);
+  --reference: var(--color-emerald-800);
   /* Hero photo scrim and the CTA banner gradient. */
   --hero-scrim:
     linear-gradient(92.59deg, rgb(255 255 255 / 0.02) 51.007%, rgb(23 34 28 / 0.3) 93.18%),

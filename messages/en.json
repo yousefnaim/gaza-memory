@@ -622,6 +622,26 @@
       "relatedTitle": "Related video testimonies",
       "relatedSubtitle": "Video clips from the same area and period in northern Gaza",
       "related": "Related video testimonies"
+    },
+    "source": {
+      "title": "Source and documenter identity",
+      "role": "Witness",
+      "verifiedIdentity": "Professional identity checked and matched",
+      "method": "Documentation method:",
+      "recorded": "Date of the incident:",
+      "archived": "Date archived:",
+      "reference": "Testimony number:",
+      "save": "Save testimony",
+      "saved": "Remove from saved",
+      "share": "Share",
+      "linkCopied": "Testimony link copied",
+      "shareFailed": "Couldn't share",
+      "methods": {
+        "video": "Video testimony",
+        "audio": "Audio testimony",
+        "personal": "Personal testimony",
+        "text": "Written testimony"
+      }
     }
   },
   "shareTypes": {

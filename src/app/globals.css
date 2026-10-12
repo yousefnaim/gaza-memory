@@ -85,6 +85,12 @@
   --color-segment-active: var(--segment-active);
   --color-segment-active-border: var(--segment-active-border);
   --color-segment-active-foreground: var(--segment-active-foreground);
+  --color-strong-ink: var(--strong-ink);
+  --color-source-name: var(--source-name);
+  --color-source-role: var(--source-role);
+  --color-solid-action: var(--solid-action);
+  --color-role-badge-border: var(--role-badge-border);
+  --color-reference: var(--reference);
   --color-strong-foreground: var(--strong-foreground);
   --color-hairline: var(--hairline);
   --color-filter-border: var(--filter-border);
