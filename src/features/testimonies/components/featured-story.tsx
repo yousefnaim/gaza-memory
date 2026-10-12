@@ -16,8 +16,8 @@ export function FeaturedStory({ testimony }: { testimony: Testimony }) {
   const personal = testimony.type === "personal";
 
   return (
-    <article className="relative grid overflow-hidden rounded-lg border border-testimony-border bg-card shadow-xs lg:grid-cols-[42fr_58fr]">
-      <div className="relative h-56 lg:h-[273.5px]">
+    <article className="relative grid overflow-hidden rounded-lg border border-testimony-border bg-card shadow-xs xl:grid-cols-[42fr_58fr]">
+      <div className="relative h-56 xl:h-[273.5px]">
         <Image
           src={testimony.image}
           alt=""

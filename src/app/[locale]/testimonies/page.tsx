@@ -70,8 +70,8 @@ export default async function TestimoniesPage({ params, searchParams }: PageProp
           <Leaf className="-end-12 top-[813px]" />
           <ResultsBar query={query} total={catalog.total} />
 
-          <div className="grid gap-8 lg:grid-cols-[373px_minmax(0,1fr)]">
-            <div className="lg:self-start">
+          <div className="grid gap-8 md:grid-cols-[250px_minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[373px_minmax(0,1fr)]">
+            <div className="md:self-start">
               <FiltersSidebar query={query} facets={catalog.facets} />
             </div>
 
@@ -84,7 +84,7 @@ export default async function TestimoniesPage({ params, searchParams }: PageProp
                   <p className="text-xs-1 text-description">{t("emptyHint")}</p>
                 </div>
               ) : (
-                <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="grid gap-5 min-[560px]:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                   {catalog.items.map((testimony) => (
                     <CatalogCard key={testimony.id} testimony={testimony} signedIn={signedIn} />
                   ))}
