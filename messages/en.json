@@ -783,5 +783,80 @@
         "body": "So this memory stays readable and explorable"
       }
     }
+  },
+  "share": {
+    "meta": {
+      "title": "Add a testimony",
+      "description": "Share your testimony so it stays part of Gaza's memory."
+    },
+    "hero": {
+      "title": "Your testimony is part of a story that must not be forgotten",
+      "subtitle": "Share your story or documentation in sound, image or words, and we keep it safe for future generations."
+    },
+    "stepper": {
+      "label": "Add a testimony: steps",
+      "done": "Completed",
+      "current": "Current step"
+    },
+    "steps": {
+      "type": "Testimony type",
+      "details": "Details",
+      "content": "Content",
+      "review": "Review and submit"
+    },
+    "type": {
+      "title": "What do you want to share?",
+      "subtitle": "Choose the kind of testimony you want to add. You can change it before you submit.",
+      "legend": "Testimony type",
+      "options": {
+        "video": {
+          "title": "Video testimony",
+          "description": "Upload a video that tells your story or documents a moment from the heart of the event."
+        },
+        "image": {
+          "title": "Photos and clips",
+          "description": "Share pictures that carry a memory or document a place and an event."
+        },
+        "voice": {
+          "title": "Audio testimony",
+          "description": "Record your voice or upload a recording telling your testimony your way."
+        },
+        "text": {
+          "title": "Written testimony",
+          "description": "Write your story in your own words so it is kept as you told it."
+        }
+      }
+    },
+    "next": "Next",
+    "back": "Back",
+    "note": "Your testimony will be reviewed before it is published.",
+    "later": {
+      "title": "Next step",
+      "body": "This step is being prepared."
+    },
+    "aside": {
+      "title": "Before you start",
+      "body": "A few points to help you document your testimony safely and accurately.",
+      "tips": [
+        "Tell what you saw or lived yourself.",
+        "Avoid naming or showing people without their consent.",
+        "Give the place and date as precisely as you can."
+      ],
+      "draft": "Your draft is saved automatically"
+    },
+    "assurances": {
+      "privacy": {
+        "title": "Protected privacy",
+        "body": "We never show your personal data without your permission."
+      },
+      "review": {
+        "title": "Reviewed before publishing",
+        "body": "Our team checks every testimony before it goes live."
+      },
+      "archive": {
+        "title": "Safe keeping",
+        "body": "Your testimony is kept in a permanent archive for future generations."
+      }
+    }
   }
 }
