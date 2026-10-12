@@ -196,3 +196,25 @@ export async function getTestimony(id: string, viewerId?: string): Promise<Testi
   const row = await db.testimony.findFirst({ where: { id, status: "PUBLISHED" }, include: include(viewerId) });
   return row ? { ...toTestimony(row), body: row.body } : null;
 }
+
+export const RELATED_PAGE_SIZE = 5;
+
+/** Other video testimonies, five to a page, for "شهادات وتوثيقات مرئية ذات صلة". */
+export async function getRelatedVideos(
+  excludeId: string,
+  requestedPage: number,
+  viewerId?: string,
+): Promise<TestimonyPage> {
+  const where: Prisma.TestimonyWhereInput = { status: "PUBLISHED", type: "video", id: { not: excludeId } };
+  const total = await db.testimony.count({ where });
+  const pageCount = Math.max(1, Math.ceil(total / RELATED_PAGE_SIZE));
+  const page = Math.min(Math.max(requestedPage, 1), pageCount);
+  const rows = await db.testimony.findMany({
+    where,
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+    skip: (page - 1) * RELATED_PAGE_SIZE,
+    take: RELATED_PAGE_SIZE,
+    include: include(viewerId),
+  });
+  return { items: rows.map(toTestimony), total, page, pageCount };
+}

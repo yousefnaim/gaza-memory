@@ -94,6 +94,15 @@
   /* Video player timeline pins (Figma node 209:12664). */
   --marker-flag: var(--color-amber-400);
   --marker-ok: var(--color-emerald-300);
+  /* Video testimony page (Figma nodes 209:12718 / 209:13143). */
+  --lead: var(--color-steel-gray-600);
+  --tag-subtle: var(--color-mint-tint-50);
+  --panel-divider: var(--color-frost-100);
+  --chip: var(--color-frost-100);
+  --chip-border: var(--color-frost-200);
+  --segment-active: var(--color-lawn-50);
+  --segment-active-border: var(--color-lawn-200);
+  --segment-active-foreground: var(--color-navy-ink-900);
   /* Hero photo scrim and the CTA banner gradient. */
   --hero-scrim:
     linear-gradient(92.59deg, rgb(255 255 255 / 0.02) 51.007%, rgb(23 34 28 / 0.3) 93.18%),

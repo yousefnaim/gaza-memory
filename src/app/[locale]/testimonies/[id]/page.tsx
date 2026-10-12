@@ -8,8 +8,12 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { AppHeader } from "@/features/auth/components/app-header";
 import { BookmarkButton } from "@/features/testimonies/components/bookmark-button";
+import { RelatedVideos } from "@/features/testimonies/components/related-videos";
+import { VideoProvider } from "@/features/testimonies/components/video-context";
+import { VideoHeader } from "@/features/testimonies/components/video-header";
+import { SummaryPanel, TranscriptPanel } from "@/features/testimonies/components/video-panels";
 import { VideoPlayer } from "@/features/testimonies/components/video-player";
-import { getTestimony } from "@/features/testimonies/queries";
+import { getRelatedVideos, getTestimony } from "@/features/testimonies/queries";
 import { getVideoMedia } from "@/features/testimonies/video";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
@@ -21,8 +25,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/testimon
   return testimony ? { title: testimony.title, description: testimony.excerpt } : {};
 }
 
-/** Testimony page: the photo, who told it and when, and the full text. */
-export default async function TestimonyPage({ params }: PageProps<"/[locale]/testimonies/[id]">) {
+const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+
+/**
+ * Testimony page. Video testimonies follow the Figma video page: player,
+ * header, field summary and synced transcript, then related videos. Other
+ * kinds show the photo, who told it and the full text.
+ */
+export default async function TestimonyPage({ params, searchParams }: PageProps<"/[locale]/testimonies/[id]">) {
   const { locale, id } = await params;
   setRequestLocale((hasLocale(routing.locales, locale) ? locale : routing.defaultLocale) as Locale);
 
@@ -35,7 +45,7 @@ export default async function TestimonyPage({ params }: PageProps<"/[locale]/tes
     getTranslations("home.cta"),
     getFormatter(),
   ]);
-  const video = getVideoMedia(testimony.id, testimony.type);
+
   const bookmark = (
     <BookmarkButton
       testimonyId={testimony.id}
@@ -44,18 +54,56 @@ export default async function TestimonyPage({ params }: PageProps<"/[locale]/tes
       next={`/testimonies/${testimony.id}`}
     />
   );
+  const video = getVideoMedia(testimony.id, testimony.type);
+
+  if (video) {
+    const raw = await searchParams;
+    const requested = Number.parseInt(first(raw.page) ?? "1", 10);
+    const related = await getRelatedVideos(testimony.id, Number.isFinite(requested) ? requested : 1, viewer?.id);
+
+    return (
+      <>
+        <AppHeader />
+        <main className="flex flex-1 flex-col overflow-x-clip bg-page">
+          <VideoProvider>
+            <div className="relative mx-4 mt-3.5 lg:mx-[37px]">
+              <VideoPlayer media={video} durationSec={testimony.durationSec ?? 0} title={testimony.title} />
+              {bookmark}
+            </div>
+
+            <div className="mx-4 flex flex-col gap-8 pt-8 pb-12 lg:mx-[37px] lg:px-8">
+              <VideoHeader testimony={testimony} />
+              <div className="grid gap-6 xl:grid-cols-12">
+                <div className="flex min-w-0 flex-col gap-6 xl:col-span-8">
+                  <SummaryPanel summary={video.summary} />
+                  <TranscriptPanel segments={video.transcript} />
+                </div>
+              </div>
+              <RelatedVideos
+                result={related}
+                signedIn={!!viewer}
+                hrefFor={(page) => ({
+                  pathname: "/testimonies/[id]",
+                  params: { id: testimony.id },
+                  query: page === 1 ? {} : { page: String(page) },
+                })}
+              />
+            </div>
+          </VideoProvider>
+
+          <CtaBanner title={tCta("title")} body={tCta("body")} />
+        </main>
+        <SiteFooter />
+      </>
+    );
+  }
+
   const paragraphs = testimony.body.split(/\n{2,}/).filter(Boolean);
 
   return (
     <>
       <AppHeader />
       <main className="flex flex-1 flex-col overflow-x-clip bg-page">
-        {video && (
-          <div className="relative mx-4 mt-3.5 lg:mx-[37px]">
-            <VideoPlayer media={video} durationSec={testimony.durationSec ?? 0} title={testimony.title} />
-            {bookmark}
-          </div>
-        )}
         <article className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-4 py-10 lg:py-14">
           <Link
             href="/testimonies"
@@ -65,12 +113,10 @@ export default async function TestimonyPage({ params }: PageProps<"/[locale]/tes
             {t("detail.back")}
           </Link>
 
-          {!video && (
-            <div className="relative h-64 overflow-hidden rounded-lg sm:h-96">
-              <Image src={testimony.image} alt="" fill priority sizes="860px" className="object-cover" />
-              {bookmark}
-            </div>
-          )}
+          <div className="relative h-64 overflow-hidden rounded-lg sm:h-96">
+            <Image src={testimony.image} alt="" fill priority sizes="860px" className="object-cover" />
+            {bookmark}
+          </div>
 
           <header className="flex flex-col items-start gap-3">
             <div className="flex flex-wrap items-center gap-2 text-[11px] leading-[16.5px] font-medium">

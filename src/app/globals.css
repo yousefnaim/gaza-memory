@@ -77,6 +77,14 @@
   --color-featured: var(--featured);
   --color-marker-flag: var(--marker-flag);
   --color-marker-ok: var(--marker-ok);
+  --color-lead: var(--lead);
+  --color-tag-subtle: var(--tag-subtle);
+  --color-panel-divider: var(--panel-divider);
+  --color-chip: var(--chip);
+  --color-chip-border: var(--chip-border);
+  --color-segment-active: var(--segment-active);
+  --color-segment-active-border: var(--segment-active-border);
+  --color-segment-active-foreground: var(--segment-active-foreground);
   --color-strong-foreground: var(--strong-foreground);
   --color-hairline: var(--hairline);
   --color-filter-border: var(--filter-border);

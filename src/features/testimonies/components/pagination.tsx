@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ComponentProps } from "react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -14,6 +15,8 @@ export function pageItems(page: number, pageCount: number): (number | "gap")[] {
 const box =
   "flex size-9 items-center justify-center rounded-sm border border-pager-border bg-card text-[12px] leading-4 font-medium text-pager-foreground outline-none tabular hover:border-primary focus-visible:ring-3 focus-visible:ring-ring/50";
 
+export type PagerHref = ComponentProps<typeof Link>["href"];
+
 type PaginationProps = {
   page: number;
   pageCount: number;
@@ -21,17 +24,16 @@ type PaginationProps = {
   query: Record<string, string>;
   /** Route the links point at (default: the map page). */
   pathname?: "/map" | "/testimonies";
+  /** Overrides `pathname` + `query` for routes with params (e.g. a testimony page). */
+  hrefFor?: (page: number) => PagerHref;
 };
 
 /** Figma "Nav - ترقيم الصفحات" (node 209:11972): 36px squares at the end edge, current page filled. */
-export function Pagination({ page, pageCount, query, pathname = "/map" }: PaginationProps) {
+export function Pagination({ page, pageCount, query, pathname = "/map", hrefFor }: PaginationProps) {
   const t = useTranslations("map.pagination");
   if (pageCount <= 1) return null;
 
-  const href = (p: number) => ({
-    pathname,
-    query: p === 1 ? query : { ...query, page: String(p) },
-  });
+  const href = (p: number) => hrefFor?.(p) ?? { pathname, query: p === 1 ? query : { ...query, page: String(p) } };
 
   return (
     <nav aria-label={t("label")} className="mt-6 flex items-center justify-end gap-1.5 pt-6 pb-2">

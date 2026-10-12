@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 import type { VideoMedia } from "../video";
+import { useVideoBridge } from "./video-context";
 
 /** "05:40" */
 function clock(seconds: number) {
@@ -38,10 +39,25 @@ export function VideoPlayer({ media, durationSec, title }: VideoPlayerProps) {
   const [volume, setVolume] = useState(0.75);
   const [buffered, setBuffered] = useState(0);
   const live = !!media.src;
+  const bridge = useVideoBridge();
 
   useEffect(() => {
     if (video.current) video.current.volume = volume;
   }, [volume]);
+
+  const seekTo = (seconds: number) => {
+    const element = video.current;
+    if (!element) return;
+    element.currentTime = Math.min(Math.max(seconds, 0), element.duration || duration);
+  };
+
+  const { register } = bridge;
+  useEffect(() => {
+    if (!live) return;
+    register(seekTo);
+    return () => register(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live, register]);
 
   const toggle = () => {
     const element = video.current;
@@ -92,7 +108,10 @@ export function VideoPlayer({ media, durationSec, title }: VideoPlayerProps) {
           onClick={toggle}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+          onTimeUpdate={(event) => {
+            setTime(event.currentTarget.currentTime);
+            bridge.setTime(event.currentTarget.currentTime);
+          }}
           onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
           onProgress={(event) => {
             const ranges = event.currentTarget.buffered;

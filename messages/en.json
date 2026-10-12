@@ -608,6 +608,20 @@
       "forward": "Forward 10 seconds",
       "play": "Play",
       "pause": "Pause"
+    },
+    "video": {
+      "tag": "Video testimony",
+      "summaryTitle": "Field context and executive summary",
+      "transcriptTitle": "Synced verbatim transcript (Full Transcript)",
+      "transcriptHint": "Click any timecode to jump straight to the matching scene in the video above.",
+      "copyAll": "Copy full text",
+      "copied": "Transcript copied",
+      "copyFailed": "Couldn't copy the transcript",
+      "current": "Currently playing",
+      "jumpTo": "Jump to {range}",
+      "relatedTitle": "Related video testimonies",
+      "relatedSubtitle": "Video clips from the same area and period in northern Gaza",
+      "related": "Related video testimonies"
     }
   },
   "shareTypes": {
