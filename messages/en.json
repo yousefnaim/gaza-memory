@@ -630,7 +630,10 @@
       "audioLabel": "Audio recording",
       "audioDuration": "Recording length",
       "speed": "Playback speed",
-      "back": "Back 10 seconds"
+      "back": "Back 10 seconds",
+      "writtenTag": "Written testimony",
+      "writtenRelatedTitle": "Related written testimonies",
+      "writtenRelatedSubtitle": "Texts and testimonies from the same area and period in Gaza"
     },
     "source": {
       "title": "Source and documenter identity",

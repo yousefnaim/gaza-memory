@@ -8,6 +8,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { AppHeader } from "@/features/auth/components/app-header";
 import { BookmarkButton } from "@/features/testimonies/components/bookmark-button";
+import { WrittenArticle } from "@/features/testimonies/components/written-article";
+import { getWrittenMedia } from "@/features/testimonies/written";
 import { AudioHero } from "@/features/testimonies/components/audio-hero";
 import { AudioPlayer } from "@/features/testimonies/components/audio-player";
 import { RelatedVideos } from "@/features/testimonies/components/related-videos";
@@ -60,6 +62,48 @@ export default async function TestimonyPage({ params, searchParams }: PageProps<
   );
   const video = getVideoMedia(testimony.id, testimony.type);
   const audio = getAudioMedia(testimony.id, testimony.type);
+  const written = getWrittenMedia(testimony.id, testimony.type);
+
+  if (written) {
+    const raw = await searchParams;
+    const requested = Number.parseInt(first(raw.page) ?? "1", 10);
+    const related = await getRelated("text", testimony.id, Number.isFinite(requested) ? requested : 1, viewer?.id);
+
+    return (
+      <>
+        <AppHeader />
+        <main className="flex flex-1 flex-col overflow-x-clip bg-page">
+          <AudioHero testimony={testimony} tag="writtenTag" />
+
+          <div className="mx-4 flex flex-col gap-8 pt-8 pb-12 lg:mx-[37px] lg:px-8">
+            <div className="grid gap-6 xl:grid-cols-12">
+              <div className="min-w-0 xl:col-span-8">
+                <WrittenArticle media={written} author={testimony.authorName} />
+              </div>
+              <div className="xl:col-span-4 xl:self-start">
+                <SourceCard
+                  source={written.source}
+                  testimonyId={testimony.id}
+                  title={testimony.title}
+                  signedIn={!!viewer}
+                  saved={testimony.bookmarked}
+                />
+              </div>
+            </div>
+            <RelatedVideos
+              variant="written"
+              result={related}
+              signedIn={!!viewer}
+              hrefFor={(page) => `/testimonies/${testimony.id}${page === 1 ? "" : `?page=${page}`}`}
+            />
+          </div>
+
+          <CtaBanner title={tCta("title")} body={tCta("body")} />
+        </main>
+        <SiteFooter />
+      </>
+    );
+  }
 
   if (audio) {
     const raw = await searchParams;
@@ -71,7 +115,7 @@ export default async function TestimonyPage({ params, searchParams }: PageProps<
         <AppHeader />
         <main className="flex flex-1 flex-col overflow-x-clip bg-page">
           <VideoProvider>
-            <AudioHero testimony={testimony} />
+            <AudioHero testimony={testimony} tag="audioTag" />
 
             <div className="mx-4 flex flex-col gap-8 pt-8 pb-12 lg:mx-[37px] lg:px-8">
               <div className="grid gap-6 xl:grid-cols-12">
@@ -93,11 +137,7 @@ export default async function TestimonyPage({ params, searchParams }: PageProps<
                 variant="audio"
                 result={related}
                 signedIn={!!viewer}
-                hrefFor={(page) => ({
-                  pathname: "/testimonies/[id]",
-                  params: { id: testimony.id },
-                  query: page === 1 ? {} : { page: String(page) },
-                })}
+                hrefFor={(page) => `/testimonies/${testimony.id}${page === 1 ? "" : `?page=${page}`}`}
               />
             </div>
           </VideoProvider>
@@ -144,11 +184,7 @@ export default async function TestimonyPage({ params, searchParams }: PageProps<
               <RelatedVideos
                 result={related}
                 signedIn={!!viewer}
-                hrefFor={(page) => ({
-                  pathname: "/testimonies/[id]",
-                  params: { id: testimony.id },
-                  query: page === 1 ? {} : { page: String(page) },
-                })}
+                hrefFor={(page) => `/testimonies/${testimony.id}${page === 1 ? "" : `?page=${page}`}`}
               />
             </div>
           </VideoProvider>

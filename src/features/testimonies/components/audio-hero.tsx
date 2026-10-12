@@ -4,11 +4,11 @@ import { useFormatter, useTranslations } from "next-intl";
 import type { Testimony } from "../schemas";
 
 /**
- * Hero of an audio testimony: the Gaza photo under the same scrim as the
+ * Hero of an audio or written testimony: the Gaza photo under the same scrim as the
  * testimonies hero, the type tag, title and lead at the start edge, and the
  * place, date and author along the bottom.
  */
-export function AudioHero({ testimony }: { testimony: Testimony }) {
+export function AudioHero({ testimony, tag }: { testimony: Testimony; tag: "audioTag" | "writtenTag" }) {
   const t = useTranslations("testimonies");
   const tMap = useTranslations("map.cities");
   const format = useFormatter();
@@ -29,7 +29,7 @@ export function AudioHero({ testimony }: { testimony: Testimony }) {
 
       <div className="relative flex w-full flex-col items-start gap-3 px-6 pt-12 pb-8 lg:max-w-[900px] lg:ps-[62px] lg:pb-12">
         <span className="rounded-full bg-primary-foreground/15 px-3 py-1 text-xs-2 font-medium text-primary-foreground backdrop-blur-xs">
-          {t("video.audioTag")}
+          {t(`video.${tag}`)}
         </span>
         <h1 className="text-display-3xl font-bold text-primary-foreground lg:text-display-5xl">{testimony.title}</h1>
         <p className="max-w-[760px] text-base text-hero-subtle lg:text-display-lg">{testimony.excerpt}</p>

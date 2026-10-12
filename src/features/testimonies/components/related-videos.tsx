@@ -10,7 +10,7 @@ type RelatedVideosProps = {
   /** Link to another page of the related list. */
   hrefFor: (page: number) => PagerHref;
   /** Which kind of testimony the row lists. */
-  variant?: "video" | "audio";
+  variant?: "video" | "audio" | "written";
 };
 
 /**
@@ -25,10 +25,10 @@ export function RelatedVideos({ result, signedIn, hrefFor, variant = "video" }: 
     <section aria-labelledby="related-videos" className="mt-12 flex flex-col border-t border-panel-divider pt-12">
       <header className="flex flex-col items-start gap-1">
         <h2 id="related-videos" className="text-display-2xl leading-tight font-bold text-foreground">
-          {t(variant === "audio" ? "audioRelatedTitle" : "relatedTitle")}
+          {t(variant === "video" ? "relatedTitle" : `${variant}RelatedTitle`)}
         </h2>
         <p className="text-xs-1 leading-5 text-lead">
-          {t(variant === "audio" ? "audioRelatedSubtitle" : "relatedSubtitle")}
+          {t(variant === "video" ? "relatedSubtitle" : `${variant}RelatedSubtitle`)}
         </p>
       </header>
 
