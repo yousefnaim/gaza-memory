@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import { Icon } from "@/components/icons/icon";
 import { AccountMenu } from "@/components/layout/account-menu";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { NavLink } from "@/components/layout/nav-link";
@@ -34,6 +35,7 @@ type SiteHeaderProps = {
  */
 export function SiteHeader({ viewer, signOutAction, className }: SiteHeaderProps) {
   const t = useTranslations("nav");
+  const tAccount = useTranslations("account.nav");
 
   return (
     <header
@@ -56,12 +58,27 @@ export function SiteHeader({ viewer, signOutAction, className }: SiteHeaderProps
       <div className="flex shrink-0 items-center gap-2 sm:gap-4">
         <LanguageToggle />
         {viewer ? (
-          <AccountMenu
-            name={viewer.name}
-            isJournalist={viewer.isJournalist}
-            signOutAction={signOutAction}
-            labels={{ account: t("account"), application: t("application"), signOut: t("signOut") }}
-          />
+          <>
+            <Button asChild className="hidden h-9 gap-2 px-4 text-xs-1 sm:inline-flex">
+              <Link href="/share">
+                {t("addTestimony")}
+                <Icon name="plus" size={16} />
+              </Link>
+            </Button>
+            <AccountMenu
+              name={viewer.name}
+              isJournalist={viewer.isJournalist}
+              signOutAction={signOutAction}
+              labels={{
+                account: t("account"),
+                application: t("application"),
+                signOut: t("signOut"),
+                profile: tAccount("profile"),
+                saved: tAccount("saved"),
+                privacy: tAccount("privacy"),
+              }}
+            />
+          </>
         ) : (
           <div className="hidden items-center gap-4 sm:flex">
             <Button asChild variant="secondary" className="h-9 w-[145px] px-2.5">

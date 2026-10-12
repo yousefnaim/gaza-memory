@@ -34,6 +34,16 @@ model User {
   disabledAt      DateTime?
   disabledReason  String?
 
+  /// Profile (all optional) and the privacy switches of the account page.
+  phone               String?
+  location            String?
+  bio                 String?
+  showName            Boolean   @default(true)
+  profileVisible      Boolean   @default(false)
+  allowContact        Boolean   @default(true)
+  /// Set when the user asks to delete the account; an admin processes it.
+  deletionRequestedAt DateTime?
+
   sessions            Session[]
   accounts            Account[]
   journalistProfile   JournalistProfile?   @relation("JournalistOwner")

@@ -219,3 +219,20 @@ export async function getRelated(
   });
   return { items: rows.map(toTestimony), total, page, pageCount };
 }
+
+/** The viewer's saved testimonies, newest save first, optionally filtered by a search text. */
+export async function getSavedTestimonies(userId: string, q?: string): Promise<Testimony[]> {
+  const contains = q ? { contains: q, mode: "insensitive" as const } : undefined;
+  const rows = await db.bookmark.findMany({
+    where: {
+      userId,
+      testimony: {
+        status: "PUBLISHED",
+        ...(contains ? { OR: [{ title: contains }, { excerpt: contains }, { authorName: contains }] } : {}),
+      },
+    },
+    orderBy: { createdAt: "desc" },
+    include: { testimony: true },
+  });
+  return rows.map(({ testimony }) => ({ ...toTestimony({ ...testimony, bookmarks: [] }), bookmarked: true }));
+}

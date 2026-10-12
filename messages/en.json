@@ -89,7 +89,9 @@
     "account": "My account",
     "application": "Journalist application",
     "signOut": "Sign out",
-    "switchLanguage": "العربية"
+    "switchLanguage": "العربية",
+    "addTestimony": "Add a testimony",
+    "profile": "My profile"
   },
   "auth": {
     "or": "or",
@@ -1050,6 +1052,117 @@
         ],
         "helpTitle": "Need help?",
         "helpBody": "Contact us if you worry about your safety or identity before submitting your testimony."
+      }
+    }
+  },
+  "account": {
+    "meta": {
+      "profile": "Profile",
+      "saved": "Saved",
+      "privacy": "Privacy and security"
+    },
+    "nav": {
+      "label": "My account",
+      "profile": "Profile",
+      "saved": "Saved",
+      "privacy": "Privacy and security"
+    },
+    "promo": {
+      "title": "Every testimony keeps a part of the memory",
+      "cta": "Share your testimony"
+    },
+    "profile": {
+      "title": "Profile",
+      "subtitle": "Manage your personal information and follow your contributions to the archive.",
+      "edit": "Edit details",
+      "cancel": "Cancel",
+      "save": "Save changes",
+      "saved": "Your details were saved",
+      "memberSince": "Member since {date}",
+      "stats": {
+        "testimonies": "Testimonies",
+        "saved": "Saved"
+      },
+      "basics": {
+        "title": "Basic information",
+        "subtitle": "This information is only visible to you and the documentation team."
+      },
+      "fields": {
+        "name": "Full name",
+        "email": "Email",
+        "phone": "Phone number",
+        "location": "Where you live",
+        "bio": "Short bio",
+        "namePlaceholder": "Write your name",
+        "phonePlaceholder": "+970 59 000 0000",
+        "locationPlaceholder": "City or neighbourhood",
+        "bioPlaceholder": "Write a short bio ...",
+        "empty": "Not added yet"
+      },
+      "errors": {
+        "nameRequired": "Enter your name",
+        "nameLong": "The name is too long",
+        "phone": "The phone number isn't valid",
+        "long": "The text is too long",
+        "generic": "Couldn't save your details, try again.",
+        "signIn": "Sign in to continue."
+      }
+    },
+    "savedPage": {
+      "title": "Saved",
+      "subtitle": "The testimonies and reports you kept to come back to later.",
+      "search": "Search your saved testimonies",
+      "remove": "Remove from saved",
+      "removed": "Removed from your saved testimonies",
+      "empty": "You haven't saved any testimonies yet.",
+      "emptySearch": "Nothing matches your search.",
+      "browse": "Explore testimonies"
+    },
+    "privacyPage": {
+      "title": "Privacy and security",
+      "subtitle": "Control your data, how your contributions appear and how we contact you.",
+      "visibility": {
+        "title": "Profile and contributions visibility",
+        "subtitle": "Choose how your name and material appear to visitors and researchers."
+      },
+      "switches": {
+        "showName": {
+          "title": "Show my name on published testimonies",
+          "description": "You can use a pseudonym for each testimony."
+        },
+        "profileVisible": {
+          "title": "Make my profile available to researchers",
+          "description": "Shows only a short bio and your number of contributions."
+        },
+        "allowContact": {
+          "title": "Allow contact about my testimonies",
+          "description": "The documentation team may send requests for more information."
+        }
+      },
+      "saved": "Your settings were updated",
+      "failed": "Couldn't update the settings",
+      "security": {
+        "title": "Security and data",
+        "subtitle": "Sign-in settings and managing a copy of your data."
+      },
+      "password": {
+        "title": "Change password",
+        "description": "Create a new password with a code sent to your email."
+      },
+      "download": {
+        "title": "Download a copy of my data",
+        "description": "Profile, saved testimonies and privacy settings."
+      },
+      "delete": {
+        "title": "Delete account",
+        "description": "Your personal data will be permanently deleted, keeping the material you agreed to archive, unlinked from your identity.",
+        "action": "Request account deletion",
+        "pending": "Your account deletion request was received and our team will review it.",
+        "confirmTitle": "Request deletion of your account?",
+        "confirmBody": "Our team will review your request and contact you before the final deletion.",
+        "confirm": "Yes, send the request",
+        "cancel": "Go back",
+        "sent": "Deletion request sent"
       }
     }
   }
