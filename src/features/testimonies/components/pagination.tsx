@@ -19,15 +19,17 @@ type PaginationProps = {
   pageCount: number;
   /** Applied filters, kept on every page link. */
   query: Record<string, string>;
+  /** Route the links point at (default: the map page). */
+  pathname?: "/map" | "/testimonies";
 };
 
 /** Figma "Nav - ترقيم الصفحات" (node 209:11972): 36px squares at the end edge, current page filled. */
-export function Pagination({ page, pageCount, query }: PaginationProps) {
+export function Pagination({ page, pageCount, query, pathname = "/map" }: PaginationProps) {
   const t = useTranslations("map.pagination");
   if (pageCount <= 1) return null;
 
   const href = (p: number) => ({
-    pathname: "/map",
+    pathname,
     query: p === 1 ? query : { ...query, page: String(p) },
   });
 

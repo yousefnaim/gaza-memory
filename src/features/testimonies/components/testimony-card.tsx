@@ -38,7 +38,7 @@ export function TestimonyCard({ testimony, signedIn }: { testimony: Testimony; s
         >
           {t(`types.${testimony.type}`)}
         </span>
-        <BookmarkButton signedIn={signedIn} />
+        <BookmarkButton testimonyId={testimony.id} signedIn={signedIn} saved={testimony.bookmarked} next="/map" />
         {testimony.durationSec !== null && (
           <span
             dir="ltr"

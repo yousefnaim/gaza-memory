@@ -44,11 +44,11 @@ export default async function MapPage({ params, searchParams }: PageProps<"/[loc
     page: first(raw.page),
   });
 
-  const [overview, cities, result, viewer, t] = await Promise.all([
+  const viewer = await getViewer();
+  const [overview, cities, result, t] = await Promise.all([
     getMapOverview(),
     getCityStats(),
-    getTestimonies(query),
-    getViewer(),
+    getTestimonies(query, viewer?.id),
     getTranslations("map.cta"),
   ]);
 

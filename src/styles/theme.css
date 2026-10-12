@@ -89,6 +89,8 @@
   --warning-subtle: var(--color-warning-50);
   --info-subtle: var(--color-info-50);
   --destructive-subtle: var(--color-error-50);
+  --success-subtle: var(--color-success-50);
+  --featured: var(--color-amber-500);
   /* Hero photo scrim and the CTA banner gradient. */
   --hero-scrim:
     linear-gradient(92.59deg, rgb(255 255 255 / 0.02) 51.007%, rgb(23 34 28 / 0.3) 93.18%),

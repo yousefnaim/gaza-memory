@@ -41,6 +41,7 @@ model User {
   journalistReviews   JournalistReview[]
   credentialUploads   CredentialUpload[]
   passwordResetGrants PasswordResetGrant[]
+  bookmarks           Bookmark[]
 
   @@map("user")
 }
@@ -214,4 +215,58 @@ model ThrottleWindow {
 
   @@index([expiresAt])
   @@map("throttle_window")
+}
+
+// ─── Testimonies ────────────────────────────────────────────────────────────
+// Slug-like values (type, event, governorate, place) are validated by Zod in
+// src/features/testimonies/schemas.ts; the database stores them as plain text.
+
+enum TestimonyStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Testimony {
+  id             String          @id @default(cuid())
+  title          String
+  excerpt        String
+  body           String          @db.Text
+  /// Public image path or URL.
+  image          String
+  type           String
+  event          String
+  governorate    String
+  place          String
+  occurredAt     DateTime
+  durationSec    Int?
+  views          Int             @default(0)
+  /// "verified" | "pending"
+  verification   String          @default("verified")
+  featured       Boolean         @default(false)
+  /// Shows the "PRESS" tag on the card.
+  fromJournalist Boolean         @default(false)
+  authorName     String
+  status         TestimonyStatus @default(PUBLISHED)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  bookmarks Bookmark[]
+
+  @@index([status, occurredAt])
+  @@index([status, governorate])
+  @@index([status, type])
+  @@index([status, featured])
+  @@map("testimony")
+}
+
+model Bookmark {
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  testimonyId String
+  testimony   Testimony @relation(fields: [testimonyId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+
+  @@id([userId, testimonyId])
+  @@index([testimonyId])
+  @@map("bookmark")
 }

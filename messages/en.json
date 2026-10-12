@@ -494,7 +494,8 @@
       "video": "Video",
       "audio": "Audio",
       "photo": "Photos",
-      "report": "Press report"
+      "report": "Press report",
+      "text": "Written testimony"
     },
     "events": {
       "bombing": "Bombing",
@@ -514,7 +515,89 @@
     },
     "read": "Read testimony",
     "save": "Save testimony",
-    "saved": "Remove from saved"
+    "saved": "Remove from saved",
+    "verification": {
+      "verified": "Verified",
+      "pending": "Under review"
+    },
+    "errors": {
+      "invalid": "Invalid request.",
+      "signIn": "Sign in to save testimonies.",
+      "notFound": "This testimony isn't available."
+    },
+    "catalog": {
+      "meta": {
+        "title": "Testimonies",
+        "description": "Explore the testimonies preserved from Gaza: real stories in the voices of those who lived them."
+      },
+      "hero": {
+        "title": "Explore testimonies",
+        "subtitle": "Thousands of voices telling real stories from Gaza, kept for future generations."
+      },
+      "search": {
+        "label": "Search testimonies",
+        "placeholder": "Search testimonies … by keyword, place name or topic",
+        "submit": "Search"
+      },
+      "chips": {
+        "label": "Quick filters",
+        "place": "Place",
+        "type": "Testimony type",
+        "date": "Date",
+        "verification": "Verification",
+        "all": "All"
+      },
+      "count": "testimonies available",
+      "sort": {
+        "label": "Sort by:",
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "most-viewed": "Most viewed"
+      },
+      "sidebar": {
+        "title": "Filter results",
+        "reset": "Reset all",
+        "place": "Place",
+        "type": "Testimony type",
+        "date": "Date",
+        "toggle": "Show or hide {group}",
+        "allPlaces": "All places",
+        "allTypes": "All types",
+        "allDates": "All periods"
+      },
+      "places": {
+        "gaza": "Gaza City",
+        "north-gaza": "North Gaza",
+        "khan-younis": "Khan Younis",
+        "rafah": "Rafah",
+        "middle": "Middle area"
+      },
+      "typeLabels": {
+        "personal": "Personal testimony",
+        "audio": "Audio",
+        "video": "Video",
+        "text": "Written",
+        "photo": "Photos",
+        "report": "Press report"
+      },
+      "dates": {
+        "2023": "2023",
+        "2024-2025": "2024 – 2025",
+        "before-2023": "Before 2023"
+      },
+      "featured": "Featured story",
+      "press": "PRESS",
+      "watch": "Watch testimony",
+      "readLong": "Read testimony",
+      "empty": "No testimonies match this search yet.",
+      "emptyHint": "Try changing the filters or the search words."
+    },
+    "detail": {
+      "back": "Back to testimonies",
+      "by": "By",
+      "views": "{count} views",
+      "meta": "Testimony details"
+    }
   },
   "shareTypes": {
     "text": {

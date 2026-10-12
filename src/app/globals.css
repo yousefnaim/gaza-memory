@@ -73,6 +73,8 @@
   --color-warning-subtle: var(--warning-subtle);
   --color-info-subtle: var(--info-subtle);
   --color-destructive-subtle: var(--destructive-subtle);
+  --color-success-subtle: var(--success-subtle);
+  --color-featured: var(--featured);
   --color-strong-foreground: var(--strong-foreground);
   --color-hairline: var(--hairline);
   --color-filter-border: var(--filter-border);

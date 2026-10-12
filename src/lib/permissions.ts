@@ -4,6 +4,7 @@
  *
  * | capability            | guest | witness | journalist PENDING | APPROVED | REJECTED | disabled |
  * | browse public content |   ✓   |    ✓    |         ✓          |    ✓     |    ✓     |  (guest) |
+ * | save a testimony      |   –   |    ✓    |         ✓          |    ✓     |    ✓     |    –     |
  * | submit own testimony  |   –   |    ✓    |    ✓ (as witness)  |    ✓     | ✓ (wit.) |    –     |
  * | view own application  |   –   |    –    |         ✓          |    ✓     |    ✓     |    –     |
  * | edit/resubmit app.    |   –   |    –    |         –          |    –     |    ✓     |    –     |
@@ -24,6 +25,7 @@ export type Actor = {
 export type Capability =
   | "content:browse"
   | "testimony:submit"
+  | "testimony:bookmark"
   | "application:view"
   | "application:resubmit"
   | "journalist:features"
@@ -41,6 +43,7 @@ export function can(actor: Actor, capability: Capability): boolean {
   const journalist = actor.role === "JOURNALIST";
   switch (capability) {
     case "testimony:submit":
+    case "testimony:bookmark":
       return true;
     case "application:view":
       return journalist;

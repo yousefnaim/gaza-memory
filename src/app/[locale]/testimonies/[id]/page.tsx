@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+
+import { SiteFooter } from "@/components/layout/site-footer";
+import { CtaBanner } from "@/components/shared/cta-banner";
+import { AppHeader } from "@/features/auth/components/app-header";
+import { BookmarkButton } from "@/features/testimonies/components/bookmark-button";
+import { getTestimony } from "@/features/testimonies/queries";
+import { Link } from "@/i18n/navigation";
+import { routing, type Locale } from "@/i18n/routing";
+import { getViewer } from "@/lib/session";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/testimonies/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const testimony = await getTestimony(id);
+  return testimony ? { title: testimony.title, description: testimony.excerpt } : {};
+}
+
+/** Testimony page: the photo, who told it and when, and the full text. */
+export default async function TestimonyPage({ params }: PageProps<"/[locale]/testimonies/[id]">) {
+  const { locale, id } = await params;
+  setRequestLocale((hasLocale(routing.locales, locale) ? locale : routing.defaultLocale) as Locale);
+
+  const viewer = await getViewer();
+  const testimony = await getTestimony(id, viewer?.id);
+  if (!testimony) notFound();
+
+  const [t, tCta, format] = await Promise.all([
+    getTranslations("testimonies"),
+    getTranslations("home.cta"),
+    getFormatter(),
+  ]);
+  const paragraphs = testimony.body.split(/\n{2,}/).filter(Boolean);
+
+  return (
+    <>
+      <AppHeader />
+      <main className="flex flex-1 flex-col overflow-x-clip bg-page">
+        <article className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-4 py-10 lg:py-14">
+          <Link
+            href="/testimonies"
+            className="flex w-fit items-center gap-2 rounded-sm text-xs-1 font-bold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <Image src="/testimonies/icons/card-arrow.svg" alt="" width={9} height={8} className="rtl:-scale-x-100" />
+            {t("detail.back")}
+          </Link>
+
+          <div className="relative h-64 overflow-hidden rounded-lg sm:h-96">
+            <Image src={testimony.image} alt="" fill priority sizes="860px" className="object-cover" />
+            <BookmarkButton
+              testimonyId={testimony.id}
+              signedIn={!!viewer}
+              saved={testimony.bookmarked}
+              next={`/testimonies/${testimony.id}`}
+            />
+          </div>
+
+          <header className="flex flex-col items-start gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] leading-[16.5px] font-medium">
+              <span className="rounded-[8px] bg-info-subtle px-3 py-1 text-info">
+                {t(`catalog.typeLabels.${testimony.type}`)}
+              </span>
+              <span
+                className={`rounded-[8px] px-3 py-1 ${testimony.verification === "verified" ? "bg-success-subtle text-success" : "bg-warning-subtle text-warning-foreground"}`}
+              >
+                {t(`verification.${testimony.verification}`)}
+              </span>
+            </div>
+            <h1 className="text-display-2xl leading-tight font-bold text-foreground">{testimony.title}</h1>
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] leading-4 text-muted-foreground">
+              <span>
+                {t("detail.by")} {testimony.authorName}
+              </span>
+              <span>{t(`places.${testimony.place}`)}</span>
+              <time dateTime={testimony.occurredAt}>
+                {format.dateTime(new Date(testimony.occurredAt), {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  numberingSystem: "latn",
+                })}
+              </time>
+              <span>{t("detail.views", { count: format.number(testimony.views, { numberingSystem: "latn" }) })}</span>
+            </p>
+          </header>
+
+          <div className="flex flex-col gap-4 text-base leading-8 text-description">
+            {paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+        </article>
+
+        <CtaBanner title={tCta("title")} body={tCta("body")} />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 
 import { getTestimonies } from "@/features/testimonies/queries";
+import { getViewer } from "@/lib/session";
 import { testimoniesQuerySchema } from "@/features/testimonies/schemas";
 
 /**
@@ -18,5 +19,6 @@ export async function GET(request: NextRequest) {
     return Response.json({ error: "Invalid query", issues: query.error.issues }, { status: 400 });
   }
 
-  return Response.json(await getTestimonies(query.data));
+  const viewer = await getViewer();
+  return Response.json(await getTestimonies(query.data, viewer?.id));
 }
