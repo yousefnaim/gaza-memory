@@ -21,7 +21,7 @@ export function ResultsBar({ query, total }: { query: CatalogQuery; total: numbe
   return (
     <div className="flex items-center justify-between border-b border-filter-border pb-[25px]">
       <div className="flex items-center gap-3">
-        <span className="text-xs-1 leading-[19.5px] text-description">{t("sort.label")}</span>
+        <span className="text-xs-1 leading-[19.5px] whitespace-nowrap text-description">{t("sort.label")}</span>
         <Select
           value={query.sort}
           onValueChange={(value) =>

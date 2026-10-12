@@ -1,7 +1,6 @@
 /*
  * Seed data for `Testimony`: the nine cards from the Figma testimonies page
- * (frame 203:10298) plus the map fixtures repeated with other types, events
- * and dates so filters and pagination behave like real data.
+ * (frame 203:10298), kept as static data until users submit their own.
  */
 
 export type SeedTestimony = {
@@ -21,19 +20,6 @@ export type SeedTestimony = {
   featured: boolean;
   fromJournalist: boolean;
   authorName: string;
-};
-
-type Filler = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  type: string;
-  event: string;
-  governorate: string;
-  place: string;
-  date: string;
-  durationSec: number | null;
-  views: number;
 };
 
 const day = (value: string) => new Date(`${value}T00:00:00.000Z`);
@@ -179,119 +165,7 @@ const FIGMA: Card[] = [
   },
 ];
 
-const FILLER: Filler[] = [
-  {
-    slug: "shujaiya-home",
-    title: "قصف منزلنا في حي الشجاعية",
-    excerpt:
-      "في تلك الليلة لم يكن لنا أن نتوقعها. اجتاح الحي بقوة وانهار منزلنا فوق رؤوسنا، وخرجنا بما نرتديه من ملابس وأوراق فقط.",
-    type: "personal",
-    event: "bombing",
-    governorate: "gaza",
-    place: "gaza-city",
-    date: "2024-01-27",
-    durationSec: 204,
-    views: 412,
-  },
-  {
-    slug: "crossing-north",
-    title: "عبور الشمال إلى مناطق آمنة",
-    excerpt:
-      "محاولات العائلات لعبور المناطق الخطرة بحثًا عن الأمان، مصحوبة بالتحديات الإنسانية والخوف من المجهول في كل خطوة.",
-    type: "video",
-    event: "displacement",
-    governorate: "north-gaza",
-    place: "north-gaza",
-    date: "2024-03-17",
-    durationSec: 432,
-    views: 298,
-  },
-  {
-    slug: "inside-gaza",
-    title: "شهادات من داخل غزة",
-    excerpt: "قصص حقيقية من الناس الذين واجهوا القصف والدمار، وكيف يحاولون بناء حياتهم من جديد رغم كل ما فقدوه.",
-    type: "video",
-    event: "bombing",
-    governorate: "gaza",
-    place: "gaza-city",
-    date: "2024-03-16",
-    durationSec: 269,
-    views: 356,
-  },
-  {
-    slug: "bureij-families",
-    title: "تجربة الأسر في مخيم البريج",
-    excerpt:
-      "وصف لحظات العائلة في المخيم، التحديات اليومية، والأمل في العودة إلى الديار رغم طول الانتظار وقسوة الظروف.",
-    type: "video",
-    event: "daily-life",
-    governorate: "middle",
-    place: "bureij",
-    date: "2024-03-15",
-    durationSec: 405,
-    views: 187,
-  },
-  {
-    slug: "khan-younis-journey",
-    title: "رحلة النزوح إلى خانيونس",
-    excerpt: "اضطررنا لمغادرة منزلنا والتوجه جنوبًا مع أطفالنا وكبار السن. كانت الرحلة فاصلة ومليئة بالمخاطر والحواجز.",
-    type: "video",
-    event: "displacement",
-    governorate: "khan-younis",
-    place: "khan-younis",
-    date: "2024-03-14",
-    durationSec: 317,
-    views: 241,
-  },
-  {
-    slug: "air-strike-survival",
-    title: "النجاة من الهجوم الجوي",
-    excerpt: "في قلب الدمار، تمكنت عائلتنا من العثور على ملجأ مؤقت وسط الأنقاض بعد ليلة طويلة من القصف المتواصل.",
-    type: "video",
-    event: "bombing",
-    governorate: "north-gaza",
-    place: "beit-lahia",
-    date: "2024-03-18",
-    durationSec: 485,
-    views: 329,
-  },
-];
-
-const DAY_MS = 24 * 60 * 60 * 1000;
-const RECORDED = new Set(["personal", "video", "audio"]);
-const COPIES = 5;
-const TYPES = ["personal", "video", "audio", "photo", "report", "text"];
-const EVENTS = ["bombing", "displacement", "siege", "loss", "daily-life"];
-const AUTHORS = ["أم أحمد", "أبو سليم", "هدى", "عمر", "نور"];
-const IMAGES = [
-  "/testimonies/our-home.jpg",
-  "/testimonies/childhood-rubble.jpg",
-  "/testimonies/unlike-yesterday-shore.jpg",
-  "/testimonies/memory-unbroken.jpg",
-  "/testimonies/school-that-was.jpg",
-  "/testimonies/dreams-never-die.jpg",
-];
-
-const generated: Card[] = FILLER.flatMap(({ slug, date, ...base }, b) =>
-  Array.from({ length: COPIES }, (_, copy): Card => {
-    const type = copy === 0 ? base.type : TYPES[(b + copy) % TYPES.length]!;
-    return {
-      ...base,
-      id: copy === 0 ? slug : `${slug}-${copy + 1}`,
-      type,
-      event: copy === 0 ? base.event : EVENTS[(b + copy * 2) % EVENTS.length]!,
-      image: IMAGES[(b + copy) % IMAGES.length]!,
-      occurredAt: new Date(Date.parse(date) - copy * 120 * DAY_MS),
-      durationSec: RECORDED.has(type) ? (base.durationSec ?? 180) + copy * 23 : null,
-      views: base.views + copy * 37,
-      verification: copy % 4 === 3 ? "pending" : "verified",
-      fromJournalist: type === "report",
-      authorName: AUTHORS[(b + copy) % AUTHORS.length]!,
-    };
-  }),
-);
-
-export const TESTIMONY_SEED: SeedTestimony[] = [...FIGMA, ...generated].map((card) => ({
+export const TESTIMONY_SEED: SeedTestimony[] = FIGMA.map((card) => ({
   verification: "verified",
   featured: false,
   fromJournalist: false,
