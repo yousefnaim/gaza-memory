@@ -597,6 +597,17 @@
       "by": "By",
       "views": "{count} views",
       "meta": "Testimony details"
+    },
+    "player": {
+      "timeline": "Timeline",
+      "fullscreen": "Fullscreen",
+      "pictureInPicture": "Picture in picture",
+      "subtitles": "Subtitles",
+      "synced": "Synced timestamp",
+      "volume": "Volume",
+      "forward": "Forward 10 seconds",
+      "play": "Play",
+      "pause": "Pause"
     }
   },
   "shareTypes": {

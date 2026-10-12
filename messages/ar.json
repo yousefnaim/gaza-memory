@@ -597,6 +597,17 @@
       "by": "بقلم",
       "views": "{count} مشاهدة",
       "meta": "تفاصيل الشهادة"
+    },
+    "player": {
+      "timeline": "شريط التقدم",
+      "fullscreen": "ملء الشاشة",
+      "pictureInPicture": "صورة داخل صورة",
+      "subtitles": "الترجمة",
+      "synced": "طابع زمني متزامن",
+      "volume": "مستوى الصوت",
+      "forward": "تقديم 10 ثواني",
+      "play": "تشغيل",
+      "pause": "إيقاف مؤقت"
     }
   },
   "shareTypes": {

@@ -91,6 +91,9 @@
   --destructive-subtle: var(--color-error-50);
   --success-subtle: var(--color-success-50);
   --featured: var(--color-amber-500);
+  /* Video player timeline pins (Figma node 209:12664). */
+  --marker-flag: var(--color-amber-400);
+  --marker-ok: var(--color-emerald-300);
   /* Hero photo scrim and the CTA banner gradient. */
   --hero-scrim:
     linear-gradient(92.59deg, rgb(255 255 255 / 0.02) 51.007%, rgb(23 34 28 / 0.3) 93.18%),
