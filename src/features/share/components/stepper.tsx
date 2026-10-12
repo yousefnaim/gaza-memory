@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
-export const SHARE_STEPS = ["type", "details", "content", "review"] as const;
+export const SHARE_STEPS = ["type", "details", "privacy", "review"] as const;
 export type ShareStep = (typeof SHARE_STEPS)[number];
 
 /**

@@ -17,7 +17,7 @@ function size(bytes: number) {
 }
 
 type FileDropProps = {
-  kind: Exclude<ShareKind, "text">;
+  kind: ShareKind;
   file: File | null;
   onFile: (file: File | null) => void;
   error?: string;

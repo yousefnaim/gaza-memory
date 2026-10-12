@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
+import { Icon } from "@/components/icons/icon";
+
 /**
  * Aside of step 2 — "احفظ السياق": the same deep-green card as step 1 with
  * three tips on details, and a small privacy note under it.
  */
-export function ContextAside() {
+export function ContextAside({ total }: { total: number }) {
   const t = useTranslations("share.details");
   const tips = t.raw("aside.tips") as string[];
 
@@ -17,6 +19,7 @@ export function ContextAside() {
           <Image src="/home/icons/sprout.svg" alt="" width={20} height={20} />
         </span>
         <div className="flex flex-col gap-1">
+          <p className="text-xs-2 text-cta-muted tabular">{t("aside.stepOf", { current: 2, total })}</p>
           <h2 className="text-display-lg leading-[30px] font-bold">{t("aside.title")}</h2>
           <p className="text-xs-1 leading-[19.5px] text-cta-muted">{t("aside.body")}</p>
         </div>
@@ -42,9 +45,12 @@ export function ContextAside() {
           ))}
         </ul>
       </div>
-      <div className="flex flex-col gap-0.5 rounded-lg border border-card-border/70 bg-card p-4 shadow-card">
-        <p className="text-xs-1 leading-[19.5px] font-bold text-foreground">{t("privacy.title")}</p>
-        <p className="text-xs-2 leading-[15px] text-subtle-foreground">{t("privacy.body")}</p>
+      <div className="flex items-start gap-2 rounded-lg border border-warning/40 bg-warning-subtle p-4">
+        <Icon name="heart" size={18} className="mt-0.5 shrink-0 text-featured" />
+        <div className="flex flex-col gap-0.5">
+          <p className="text-xs-1 leading-[19.5px] font-bold text-foreground">{t("aside.helpTitle")}</p>
+          <p className="text-xs-2 leading-[15px] text-muted-foreground">{t("aside.helpBody")}</p>
+        </div>
       </div>
     </aside>
   );

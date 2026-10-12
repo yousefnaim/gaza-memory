@@ -10,8 +10,9 @@ import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { SHARE_KINDS, type ShareKind } from "../kinds";
-import { EMPTY_DETAILS, type DetailsValues } from "../schemas";
+import { EMPTY_DETAILS, EMPTY_PRIVACY, type DetailsValues, type PrivacyValues } from "../schemas";
 import { DetailsStep } from "./details-step";
+import { PrivacyStep } from "./privacy-step";
 import { Stepper, type ShareStep } from "./stepper";
 
 type ShareWizardProps = {
@@ -22,9 +23,12 @@ type ShareWizardProps = {
   aside: ReactNode;
   /** The "احفظ السياق" card of the details step. */
   detailsAside: ReactNode;
+  /** The "قرارك أولاً" card of the privacy step. */
+  privacyAside: ReactNode;
 };
 
 const DRAFT_KEY = "share-draft";
+const PRIVACY_KEY = "share-privacy";
 
 /**
  * Step 1 of "إضافة شهادة" — "ماذا تريد أن تشاركه؟": a 2×2 grid of radio
@@ -32,27 +36,30 @@ const DRAFT_KEY = "share-draft";
  * "التالي". The choice and the step live in the URL so a refresh or a link
  * from the home page keeps them. Later steps plug into the same step list.
  */
-export function ShareWizard({ initialKind, initialStep, aside, detailsAside }: ShareWizardProps) {
+export function ShareWizard({ initialKind, initialStep, aside, detailsAside, privacyAside }: ShareWizardProps) {
   const t = useTranslations("share");
   const router = useRouter();
   const [kind, setKind] = useState<ShareKind | null>(initialKind);
   const [step, setStep] = useState<ShareStep>(initialStep);
   const [details, setDetails] = useState<DetailsValues>(EMPTY_DETAILS);
+  const [privacy, setPrivacy] = useState<PrivacyValues>(EMPTY_PRIVACY);
   const [file, setFile] = useState<File | null>(null);
 
   // The draft survives a refresh within the tab (the file itself can't).
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(DRAFT_KEY);
+      const savedPrivacy = sessionStorage.getItem(PRIVACY_KEY);
       // Restoring the tab's draft after hydration (reading it earlier would differ from the server render).
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (saved) setDetails({ ...EMPTY_DETAILS, ...(JSON.parse(saved) as Partial<DetailsValues>) });
+      if (saved) setDetails({ ...EMPTY_DETAILS, ...(JSON.parse(saved) as DetailsValues) });
+      if (savedPrivacy) setPrivacy({ ...EMPTY_PRIVACY, ...(JSON.parse(savedPrivacy) as Partial<PrivacyValues>) });
     } catch {
       /* storage unavailable: start empty */
     }
   }, []);
 
-  function edit(patch: Partial<DetailsValues>) {
+  function edit(patch: DetailsValues) {
     setDetails((current) => {
       const next = { ...current, ...patch };
       try {
@@ -70,6 +77,18 @@ export function ShareWizard({ initialKind, initialStep, aside, detailsAside }: S
     if (nextKind) query.type = nextKind;
     if (next !== "type") query.step = next;
     router.replace({ pathname: "/share", query }, { scroll: false });
+  }
+
+  function editPrivacy(patch: Partial<PrivacyValues>) {
+    setPrivacy((current) => {
+      const next = { ...current, ...patch };
+      try {
+        sessionStorage.setItem(PRIVACY_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
   }
 
   return (
@@ -176,19 +195,26 @@ export function ShareWizard({ initialKind, initialStep, aside, detailsAside }: S
               onFile={setFile}
               onChangeKind={() => go("type")}
               onBack={() => go("type")}
-              onNext={() => go("content")}
+              onNext={() => go("privacy")}
+            />
+          ) : step === "privacy" && kind ? (
+            <PrivacyStep
+              values={privacy}
+              onChange={editPrivacy}
+              onBack={() => go("details")}
+              onNext={() => go("review")}
             />
           ) : (
             <div className="flex flex-col items-start gap-4 py-8">
               <h2 className="text-display-xl font-bold text-strong-foreground">{t("later.title")}</h2>
               <p className="text-xs-1 text-description">{t("later.body")}</p>
-              <Button type="button" variant="secondary" onClick={() => go("details")} className="h-12 w-40">
+              <Button type="button" variant="secondary" onClick={() => go("privacy")} className="h-12 w-40">
                 {t("back")}
               </Button>
             </div>
           )}
         </div>
-        {step === "details" ? detailsAside : aside}
+        {step === "details" ? detailsAside : step === "privacy" ? privacyAside : aside}
       </div>
     </>
   );

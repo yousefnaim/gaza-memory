@@ -800,9 +800,9 @@
     },
     "steps": {
       "type": "Testimony type",
-      "details": "Details",
-      "content": "Content",
-      "review": "Review and submit"
+      "details": "Material and details",
+      "review": "Review and submit",
+      "privacy": "Privacy and consent"
     },
     "type": {
       "title": "What do you want to share?",
@@ -859,77 +859,197 @@
       }
     },
     "details": {
-      "change": "Change",
-      "chosen": "Testimony type",
+      "change": "Change type",
+      "chosen": "Type of submission",
       "kinds": {
         "video": "Video testimony",
         "image": "Photos and clips",
         "voice": "Audio testimony",
-        "text": "Written testimony"
+        "text": "Written testimony or report"
       },
       "title": {
         "video": "Video testimony details",
         "image": "Photos and clips details",
         "voice": "Audio testimony details",
-        "text": "Written testimony details"
+        "text": "Written report details"
       },
-      "subtitle": "Fill in the basics of your testimony. The more precise they are, the stronger its documentation.",
-      "fields": {
-        "title": "Testimony title",
-        "titlePlaceholder": "Write a short title that describes the testimony",
-        "date": "Date of the incident",
-        "governorate": "Governorate",
-        "governoratePlaceholder": "Choose the governorate",
-        "event": "Type of event",
-        "eventPlaceholder": "Choose the type of event",
-        "description": "Short description",
-        "descriptionPlaceholder": "Write a short summary of what your testimony contains ..."
+      "subtitle": {
+        "video": "Fill in the video's details precisely so it is easier to verify and understand.",
+        "image": "Fill in the photos' details precisely so they are easier to verify and understand.",
+        "voice": "Fill in the recording's details precisely so it is easier to verify and understand.",
+        "text": "Write the report clearly and name the facts and sources it relies on."
+      },
+      "f": {
+        "title": {
+          "label": "Testimony title",
+          "placeholder": "e.g. Voices from a night in Shujaiya"
+        },
+        "date": {
+          "label": "Approximate date"
+        },
+        "place": {
+          "label": "Place",
+          "placeholder": "City or neighbourhood"
+        },
+        "filmedBy": {
+          "label": "Who filmed it?",
+          "placeholder": "You, another witness, a journalist..."
+        },
+        "peopleVisible": {
+          "label": "Are people clearly visible?",
+          "placeholder": "Choose"
+        },
+        "photographer": {
+          "label": "Who took the photos?",
+          "placeholder": "You, another witness, a journalist..."
+        },
+        "facesVisible": {
+          "label": "Are faces clearly visible?",
+          "placeholder": "Choose"
+        },
+        "speaker": {
+          "label": "Who is speaking?",
+          "placeholder": "You, a family member, a witness..."
+        },
+        "language": {
+          "label": "Recording language",
+          "placeholder": "Choose"
+        },
+        "context": {
+          "label": "Context of the material",
+          "placeholder": "Explain what the material contains, when it was recorded and what happened before or after..."
+        },
+        "author": {
+          "label": "Author or organisation",
+          "placeholder": "You may use a pseudonym"
+        },
+        "reportType": {
+          "label": "Report type",
+          "placeholder": "Choose"
+        },
+        "summary": {
+          "label": "Report summary",
+          "placeholder": "A short summary shown on the report page..."
+        },
+        "body": {
+          "label": "Report text",
+          "placeholder": "Write the full report, explaining the facts and testimonies..."
+        }
+      },
+      "options": {
+        "peopleVisible": {
+          "consent": "Yes, with consent",
+          "noConsent": "Yes, without consent",
+          "none": "No"
+        },
+        "facesVisible": {
+          "consent": "Yes, with consent",
+          "noConsent": "Yes, without consent",
+          "none": "No"
+        },
+        "language": {
+          "ar": "Arabic",
+          "en": "English",
+          "other": "Another language"
+        },
+        "reportType": {
+          "field": "Field report",
+          "personal": "Personal testimony",
+          "analysis": "Analysis and monitoring"
+        }
       },
       "file": {
         "video": {
-          "label": "Upload the video file",
-          "hint": "MP4, MOV or WebM — up to 500 MB"
+          "label": "Upload the original video file",
+          "hint": "Up to 500 MB — MP4 or MOV"
         },
         "image": {
           "label": "Upload photos or clips",
-          "hint": "JPG, PNG or MP4 — up to 100 MB"
+          "hint": "Up to 100 MB — JPG, PNG or MP4"
         },
         "voice": {
           "label": "Upload the audio recording",
-          "hint": "MP3, WAV or M4A — up to 100 MB"
+          "hint": "Up to 100 MB — MP3, WAV or M4A"
+        },
+        "text": {
+          "label": "Attach sources or supporting documents",
+          "hint": "Optional — up to 50 MB — PDF, DOCX or images"
         },
         "drop": "Drag the file here or click to choose",
         "remove": "Remove file",
         "replace": "Replace file"
       },
       "errors": {
-        "titleRequired": "Enter the testimony title",
-        "titleShort": "The title is too short (3 characters at least)",
-        "titleLong": "The title is too long (120 characters at most)",
-        "dateRequired": "Choose the date of the incident",
-        "dateFuture": "The date can't be in the future",
+        "required": "This field is required",
+        "tooShort": "The text is too short",
+        "tooLong": "The text is too long",
         "dateOld": "The date isn't valid",
-        "governorateRequired": "Choose the governorate",
-        "eventRequired": "Choose the type of event",
-        "descriptionRequired": "Write a short description",
-        "descriptionShort": "The description is too short (20 characters at least)",
-        "descriptionLong": "The description is too long (1000 characters at most)",
+        "dateFuture": "The date can't be in the future",
         "fileRequired": "Upload the file to continue",
         "fileType": "This file type isn't supported",
         "fileSize": "The file is larger than allowed"
       },
       "aside": {
+        "stepOf": "Step {current} of {total}",
         "title": "Keep the context",
-        "body": "Precise details are what make a testimony a trusted reference.",
-        "tips": [
-          "Give the date and place as precisely as you remember them.",
-          "Choose a title that describes the event, not the person.",
-          "Avoid details that could put anyone at risk."
-        ]
+        "body": "With the place, date and context, the material becomes understandable and searchable later.",
+        "tips": ["Keep the original file", "Say what you witnessed directly", "Avoid any sensitive data"],
+        "helpTitle": "Need help?",
+        "helpBody": "Our team can help you record your testimony or upload material safely."
+      }
+    },
+    "privacy": {
+      "title": "You control your identity and your material",
+      "highlight": "You",
+      "titleRest": "control your identity and your material",
+      "subtitle": "Choose how we treat your name and what can be done with the material you tell after your testimony is published.",
+      "identity": {
+        "legend": "How do you want your identity handled?",
+        "anonymous": {
+          "title": "Fully anonymous",
+          "description": "Your name and any identifying details won't appear."
+        },
+        "named": {
+          "title": "My name can be published",
+          "description": "Your name appears with the testimony once it's reviewed."
+        }
       },
-      "privacy": {
-        "title": "Important",
-        "body": "Your files are uploaded encrypted and are not published before review."
+      "consents": {
+        "legend": "Consents and permissions",
+        "archive": {
+          "title": "Keep the material in the archive",
+          "description": "Allows the original material to be kept as a permanent copy in the digital archive."
+        },
+        "contact": {
+          "title": "Contact me when needed",
+          "description": "Lets the documentation team reach you to verify a detail or ask for more."
+        },
+        "publish": {
+          "title": "Publish the material publicly",
+          "description": "The material shows on the testimonies page once it's reviewed and approved."
+        }
+      },
+      "notice": {
+        "title": "Declaration",
+        "body": "By continuing you confirm the material is yours or that you may share it, and that you understand how we keep and show your data.",
+        "link": "Read the privacy policy"
+      },
+      "errors": {
+        "identity": "Choose how your identity is handled to continue"
+      },
+      "next": "Next",
+      "previous": "Previous",
+      "aside": {
+        "stepOf": "Step {current} of {total}",
+        "title": "Your decision first",
+        "body": "You can hide your identity completely and still share your testimony, with the material kept safe.",
+        "points": [
+          "Control your identity as you wish",
+          "You can change your choices before submitting",
+          "Your data is protected and never published without your consent"
+        ],
+        "helpTitle": "Need help?",
+        "helpBody": "Contact us if you worry about your safety or identity before submitting your testimony."
       }
     }
   }

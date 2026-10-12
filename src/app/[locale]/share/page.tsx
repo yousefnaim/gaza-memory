@@ -8,6 +8,7 @@ import { Leaf } from "@/components/shared/leaf";
 import { AppHeader } from "@/features/auth/components/app-header";
 import { Assurances } from "@/features/share/components/assurances";
 import { ContextAside } from "@/features/share/components/context-aside";
+import { PrivacyAside } from "@/features/share/components/privacy-aside";
 import { ShareAside } from "@/features/share/components/share-aside";
 import { ShareHero } from "@/features/share/components/share-hero";
 import { ShareWizard } from "@/features/share/components/share-wizard";
@@ -57,7 +58,8 @@ export default async function SharePage({ params, searchParams }: PageProps<"/[l
             initialKind={kind}
             initialStep={current}
             aside={<ShareAside />}
-            detailsAside={<ContextAside />}
+            detailsAside={<ContextAside total={SHARE_STEPS.length} />}
+            privacyAside={<PrivacyAside total={SHARE_STEPS.length} />}
           />
           <div className="mt-6">
             <Assurances />

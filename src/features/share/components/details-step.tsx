@@ -9,18 +9,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { CITY_SLUGS } from "@/lib/governorates";
-import { EVENT_TYPES } from "@/lib/taxonomy";
+import { cn } from "@/lib/utils";
 
 import { SHARE_KINDS, type ShareKind } from "../kinds";
-import { validateDetails, type DetailsErrors, type DetailsValues } from "../schemas";
+import { DETAIL_FIELDS, validateDetails, type DetailsErrors, type DetailsValues, type FieldDef } from "../schemas";
 import { FileDrop } from "./file-drop";
 
 type DetailsStepProps = {
   kind: ShareKind;
   values: DetailsValues;
   file: File | null;
-  onChange: (patch: Partial<DetailsValues>) => void;
+  onChange: (patch: DetailsValues) => void;
   onFile: (file: File | null) => void;
   onChangeKind: () => void;
   onBack: () => void;
@@ -28,30 +27,32 @@ type DetailsStepProps = {
 };
 
 /**
- * Step 2 of "إضافة شهادة" — the details: the chosen kind with "تغيير", a
- * title and subtitle, then title, date, governorate, event type and a short
- * description, the upload area (not for written testimonies), and
- * "التالي" / "رجوع". Everything is checked at once on "التالي" and the first
- * problem is focused; errors clear as the field is edited.
+ * Step 2 of "إضافة شهادة" — المادة والتفاصيل. A bar with the chosen kind and
+ * "تغيير النوع", the title and subtitle, then the fields of that kind (title,
+ * approximate date and place for all; filmed-by / people-visible / context for
+ * video, and so on; author / report type / summary / text for written), the
+ * upload area, and "التالي" / "رجوع". Everything is checked at once on
+ * "التالي" and the first problem is focused; a field's error clears as it's edited.
  */
 export function DetailsStep({ kind, values, file, onChange, onFile, onChangeKind, onBack, onNext }: DetailsStepProps) {
   const t = useTranslations("share.details");
-  const tEvents = useTranslations("testimonies.events");
-  const tCities = useTranslations("map.cities");
+  const tShare = useTranslations("share");
   const [errors, setErrors] = useState<DetailsErrors>({});
   const chosen = SHARE_KINDS.find((option) => option.key === kind)!;
+  const fields = DETAIL_FIELDS[kind];
 
-  const clear = (field: keyof DetailsErrors) => setErrors((current) => ({ ...current, [field]: undefined }));
-  const edit = (patch: Partial<DetailsValues>) => {
-    onChange(patch);
-    for (const key of Object.keys(patch)) clear(key as keyof DetailsErrors);
+  const clear = (field: string) => setErrors((current) => ({ ...current, [field]: undefined }));
+  const edit = (name: string, value: string) => {
+    onChange({ [name]: value });
+    clear(name);
   };
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const found = validateDetails(kind, values, file);
     setErrors(found);
-    const first = (["title", "date", "governorate", "event", "description", "file"] as const).find((f) => found[f]);
+    const order = [...fields.map((field) => field.name), "file"];
+    const first = order.find((name) => found[name]);
     if (first) {
       event.currentTarget.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
       return;
@@ -59,15 +60,14 @@ export function DetailsStep({ kind, values, file, onChange, onFile, onChangeKind
     onNext();
   }
 
-  const message = (field: keyof DetailsErrors) =>
-    errors[field] ? t(`errors.${errors[field] as "titleRequired"}`) : undefined;
+  const message = (name: string) => (errors[name] ? t(`errors.${errors[name] as "required"}`) : undefined);
 
   return (
     <form noValidate onSubmit={submit} className="flex flex-col gap-6">
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-hairline bg-chip px-4 py-3">
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-role-badge-border bg-segment-active px-4 py-3">
         <span className="flex items-center gap-3 text-xs-1">
-          <span className={`flex size-8 items-center justify-center rounded-md ${chosen.tile}`}>
-            <Image src={chosen.icon} alt="" width={18} height={18} />
+          <span className={`flex size-9 items-center justify-center rounded-md bg-primary`}>
+            <Image src={chosen.icon} alt="" width={18} height={18} className="brightness-0 invert" />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="text-xs-2 text-subtle-foreground">{t("chosen")}</span>
@@ -77,7 +77,7 @@ export function DetailsStep({ kind, values, file, onChange, onFile, onChangeKind
         <button
           type="button"
           onClick={onChangeKind}
-          className="rounded-sm text-xs-1 font-bold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="rounded-sm text-xs-2 font-bold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {t("change")}
         </button>
@@ -85,134 +85,118 @@ export function DetailsStep({ kind, values, file, onChange, onFile, onChangeKind
 
       <header className="flex flex-col gap-1">
         <h2 className="text-display-xl leading-[38px] font-bold text-strong-foreground">{t(`title.${kind}`)}</h2>
-        <p className="text-xs-1 leading-5 text-description">{t("subtitle")}</p>
+        <p className="text-xs-1 leading-5 text-description">{t(`subtitle.${kind}`)}</p>
       </header>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <FormField id="share-title" label={t("fields.title")} error={message("title")} className="sm:col-span-2">
-          {(props) => (
-            <Input
-              {...props}
-              data-field="title"
-              size="sm"
-              value={values.title}
-              maxLength={120}
-              placeholder={t("fields.titlePlaceholder")}
-              onChange={(event) => edit({ title: event.target.value })}
-            />
-          )}
-        </FormField>
+        {fields.map((field) => (
+          <FormField
+            key={field.name}
+            id={`share-${field.name}`}
+            label={t(`f.${field.name}.label` as "f.title.label")}
+            error={message(field.name)}
+            className={field.half ? undefined : "sm:col-span-2"}
+          >
+            {(props) => (
+              <Control
+                field={field}
+                props={props}
+                value={values[field.name] ?? ""}
+                onChange={(value) => edit(field.name, value)}
+                placeholder={
+                  field.name === "date" ? undefined : t(`f.${field.name}.placeholder` as "f.title.placeholder")
+                }
+                optionLabel={(option) => t(`options.${field.name}.${option}` as "options.language.ar")}
+              />
+            )}
+          </FormField>
+        ))}
 
-        <FormField id="share-date" label={t("fields.date")} error={message("date")}>
-          {(props) => (
-            <Input
-              {...props}
-              data-field="date"
-              size="sm"
-              type="date"
-              dir="ltr"
-              value={values.date}
-              max={new Date().toISOString().slice(0, 10)}
-              onChange={(event) => edit({ date: event.target.value })}
-            />
-          )}
-        </FormField>
-
-        <FormField id="share-governorate" label={t("fields.governorate")} error={message("governorate")}>
-          {(props) => (
-            <Select value={values.governorate || undefined} onValueChange={(value) => edit({ governorate: value })}>
-              <SelectTrigger {...props} data-field="governorate" className="border-input shadow-input">
-                <SelectValue placeholder={t("fields.governoratePlaceholder")} />
-              </SelectTrigger>
-              <SelectContent>
-                {CITY_SLUGS.map((slug) => (
-                  <SelectItem key={slug} value={slug}>
-                    {tCities(slug)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
-        </FormField>
-
-        <FormField id="share-event" label={t("fields.event")} error={message("event")} className="sm:col-span-2">
-          {(props) => (
-            <Select value={values.event || undefined} onValueChange={(value) => edit({ event: value })}>
-              <SelectTrigger {...props} data-field="event" className="border-input shadow-input">
-                <SelectValue placeholder={t("fields.eventPlaceholder")} />
-              </SelectTrigger>
-              <SelectContent>
-                {EVENT_TYPES.map((type) => (
-                  <SelectItem key={type} value={type}>
-                    {tEvents(type)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
-        </FormField>
-
-        <FormField
-          id="share-description"
-          label={t("fields.description")}
-          error={message("description")}
-          className="sm:col-span-2"
-        >
-          {(props) => (
-            <Textarea
-              {...props}
-              data-field="description"
-              value={values.description}
-              maxLength={1000}
-              placeholder={t("fields.descriptionPlaceholder")}
-              onChange={(event) => edit({ description: event.target.value })}
-            />
-          )}
-        </FormField>
-
-        {kind !== "text" && (
-          <div className="sm:col-span-2" data-field="file" tabIndex={-1}>
-            <FileDrop
-              kind={kind}
-              file={file}
-              error={errors.file}
-              onFile={(next) => {
-                onFile(next);
-                clear("file");
-              }}
-            />
-          </div>
-        )}
+        <div className="sm:col-span-2" data-field="file" tabIndex={-1}>
+          <FileDrop
+            kind={kind}
+            file={file}
+            error={errors.file}
+            onFile={(next) => {
+              onFile(next);
+              clear("file");
+            }}
+          />
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6">
         <Button type="submit" className="h-12 w-40">
-          <TNext />
+          {tShare("next")}
+          <Icon name="arrow-left" className="ltr:-scale-x-100 rtl:scale-x-100" />
         </Button>
         <button
           type="button"
           onClick={onBack}
           className="rounded-sm text-xs-1 font-bold text-subtle-foreground outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <TBack />
+          {tShare("back")}
         </button>
       </div>
     </form>
   );
 }
 
-function TNext() {
-  const t = useTranslations("share");
-  return (
-    <>
-      {t("next")}
-      <Icon name="arrow-left" className="ltr:-scale-x-100 rtl:scale-x-100" />
-    </>
-  );
-}
+type ControlProps = {
+  field: FieldDef;
+  props: { id: string; "aria-invalid": boolean; "aria-describedby"?: string };
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  optionLabel: (option: string) => string;
+};
 
-function TBack() {
-  return useTranslations("share")("back");
+/** The control for one field: input, date input, select or textarea. */
+function Control({ field, props, value, onChange, placeholder, optionLabel }: ControlProps) {
+  if (field.type === "select") {
+    return (
+      <Select value={value || undefined} onValueChange={onChange}>
+        <SelectTrigger {...props} data-field={field.name} className="border-input shadow-input">
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          {field.options?.map((option) => (
+            <SelectItem key={option} value={option}>
+              {optionLabel(option)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    );
+  }
+  if (field.type === "textarea") {
+    return (
+      <Textarea
+        {...props}
+        data-field={field.name}
+        value={value}
+        maxLength={field.max}
+        placeholder={placeholder}
+        className={cn(field.tall && "min-h-56")}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    );
+  }
+  const isDate = field.name === "date";
+  return (
+    <Input
+      {...props}
+      data-field={field.name}
+      size="sm"
+      type={isDate ? "date" : "text"}
+      dir={isDate ? "ltr" : undefined}
+      max={isDate ? new Date().toISOString().slice(0, 10) : undefined}
+      maxLength={isDate ? undefined : field.max}
+      value={value}
+      placeholder={placeholder}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  );
 }
 
 type FieldProps = {
@@ -227,7 +211,7 @@ type FieldProps = {
 function FormField({ id, label, error, className, children }: FieldProps) {
   const errorId = useId();
   return (
-    <div className={`flex flex-col gap-2 ${className ?? ""}`}>
+    <div className={cn("flex flex-col gap-2", className)}>
       <label htmlFor={id} className="text-xs-1 leading-[19.5px] font-bold text-foreground">
         {label}
       </label>
