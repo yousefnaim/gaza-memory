@@ -621,7 +621,16 @@
       "jumpTo": "Jump to {range}",
       "relatedTitle": "Related video testimonies",
       "relatedSubtitle": "Video clips from the same area and period in northern Gaza",
-      "related": "Related video testimonies"
+      "related": "Related video testimonies",
+      "audioTranscriptTitle": "Audio testimony transcript",
+      "audioTranscriptHint": "Click any timecode to jump to the matching part of the recording above.",
+      "audioRelatedTitle": "Related audio testimonies",
+      "audioRelatedSubtitle": "Audio recordings from the same area and period in Gaza",
+      "audioTag": "Audio testimony",
+      "audioLabel": "Audio recording",
+      "audioDuration": "Recording length",
+      "speed": "Playback speed",
+      "back": "Back 10 seconds"
     },
     "source": {
       "title": "Source and documenter identity",

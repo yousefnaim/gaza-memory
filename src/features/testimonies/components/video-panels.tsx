@@ -37,7 +37,14 @@ export function SummaryPanel({ summary }: { summary: string }) {
  * speaker, topic and a timecode chip that jumps the video there; the one under
  * the playhead is highlighted (the second by default, as in the design).
  */
-export function TranscriptPanel({ segments }: { segments: TranscriptSegment[] }) {
+export function TranscriptPanel({
+  segments,
+  variant = "video",
+}: {
+  segments: TranscriptSegment[];
+  /** Audio testimonies have their own heading and hint. */
+  variant?: "video" | "audio";
+}) {
   const t = useTranslations("testimonies.video");
   const { time, live, seek } = useVideoBridge();
 
@@ -62,9 +69,11 @@ export function TranscriptPanel({ segments }: { segments: TranscriptSegment[] })
             className="flex items-center gap-2 text-display-lg leading-[30px] font-bold text-foreground"
           >
             <Image src="/testimonies/video/transcript.svg" alt="" width={22} height={19} />
-            {t("transcriptTitle")}
+            {t(variant === "audio" ? "audioTranscriptTitle" : "transcriptTitle")}
           </h2>
-          <p className="text-xs-1 leading-[19.5px] text-muted-foreground">{t("transcriptHint")}</p>
+          <p className="text-xs-1 leading-[19.5px] text-muted-foreground">
+            {t(variant === "audio" ? "audioTranscriptHint" : "transcriptHint")}
+          </p>
         </div>
         <button
           type="button"

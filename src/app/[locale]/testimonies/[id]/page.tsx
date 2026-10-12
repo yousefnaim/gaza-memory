@@ -8,13 +8,16 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { AppHeader } from "@/features/auth/components/app-header";
 import { BookmarkButton } from "@/features/testimonies/components/bookmark-button";
+import { AudioHero } from "@/features/testimonies/components/audio-hero";
+import { AudioPlayer } from "@/features/testimonies/components/audio-player";
 import { RelatedVideos } from "@/features/testimonies/components/related-videos";
 import { SourceCard } from "@/features/testimonies/components/source-card";
 import { VideoProvider } from "@/features/testimonies/components/video-context";
 import { VideoHeader } from "@/features/testimonies/components/video-header";
 import { SummaryPanel, TranscriptPanel } from "@/features/testimonies/components/video-panels";
 import { VideoPlayer } from "@/features/testimonies/components/video-player";
-import { getRelatedVideos, getTestimony } from "@/features/testimonies/queries";
+import { getRelated, getTestimony } from "@/features/testimonies/queries";
+import { getAudioMedia } from "@/features/testimonies/audio";
 import { getVideoMedia } from "@/features/testimonies/video";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
@@ -56,11 +59,60 @@ export default async function TestimonyPage({ params, searchParams }: PageProps<
     />
   );
   const video = getVideoMedia(testimony.id, testimony.type);
+  const audio = getAudioMedia(testimony.id, testimony.type);
+
+  if (audio) {
+    const raw = await searchParams;
+    const requested = Number.parseInt(first(raw.page) ?? "1", 10);
+    const related = await getRelated("audio", testimony.id, Number.isFinite(requested) ? requested : 1, viewer?.id);
+
+    return (
+      <>
+        <AppHeader />
+        <main className="flex flex-1 flex-col overflow-x-clip bg-page">
+          <VideoProvider>
+            <AudioHero testimony={testimony} />
+
+            <div className="mx-4 flex flex-col gap-8 pt-8 pb-12 lg:mx-[37px] lg:px-8">
+              <div className="grid gap-6 xl:grid-cols-12">
+                <div className="flex min-w-0 flex-col gap-6 xl:col-span-8">
+                  <AudioPlayer media={audio} durationSec={testimony.durationSec ?? 0} title={testimony.title} />
+                  <TranscriptPanel segments={audio.transcript} variant="audio" />
+                </div>
+                <div className="xl:col-span-4 xl:self-start">
+                  <SourceCard
+                    source={audio.source}
+                    testimonyId={testimony.id}
+                    title={testimony.title}
+                    signedIn={!!viewer}
+                    saved={testimony.bookmarked}
+                  />
+                </div>
+              </div>
+              <RelatedVideos
+                variant="audio"
+                result={related}
+                signedIn={!!viewer}
+                hrefFor={(page) => ({
+                  pathname: "/testimonies/[id]",
+                  params: { id: testimony.id },
+                  query: page === 1 ? {} : { page: String(page) },
+                })}
+              />
+            </div>
+          </VideoProvider>
+
+          <CtaBanner title={tCta("title")} body={tCta("body")} />
+        </main>
+        <SiteFooter />
+      </>
+    );
+  }
 
   if (video) {
     const raw = await searchParams;
     const requested = Number.parseInt(first(raw.page) ?? "1", 10);
-    const related = await getRelatedVideos(testimony.id, Number.isFinite(requested) ? requested : 1, viewer?.id);
+    const related = await getRelated("video", testimony.id, Number.isFinite(requested) ? requested : 1, viewer?.id);
 
     return (
       <>

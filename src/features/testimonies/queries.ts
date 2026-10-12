@@ -199,13 +199,14 @@ export async function getTestimony(id: string, viewerId?: string): Promise<Testi
 
 export const RELATED_PAGE_SIZE = 5;
 
-/** Other video testimonies, five to a page, for "شهادات وتوثيقات مرئية ذات صلة". */
-export async function getRelatedVideos(
+/** Other testimonies of the same type, five to a page, for the "related" row under a testimony. */
+export async function getRelated(
+  type: TestimonyType,
   excludeId: string,
   requestedPage: number,
   viewerId?: string,
 ): Promise<TestimonyPage> {
-  const where: Prisma.TestimonyWhereInput = { status: "PUBLISHED", type: "video", id: { not: excludeId } };
+  const where: Prisma.TestimonyWhereInput = { status: "PUBLISHED", type, id: { not: excludeId } };
   const total = await db.testimony.count({ where });
   const pageCount = Math.max(1, Math.ceil(total / RELATED_PAGE_SIZE));
   const page = Math.min(Math.max(requestedPage, 1), pageCount);
